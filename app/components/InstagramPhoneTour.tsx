@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { trackLinkClick } from "@/lib/track-event";
 import type { InstagramPost } from "@/lib/instagram";
@@ -91,19 +91,6 @@ function PostCard({ post, handle, avatar, openPost, videoLabel }: { post: Instag
   );
 }
 
-// ── Mão segurando o celular: foto real recortada (fundo verde e tela magenta viraram transparência) ──
-// Duas camadas em public/images/instagram: "phone-hand" (celular + mão, tela vazada, o polegar sai
-// daqui) e "phone-thumb" (só a ponta do polegar, que pivota na emenda para "rolar" a tela).
-// Medidas em pixels da foto original (941 x 1672).
-const PHOTO = { w: 941, h: 1672 };
-const SCREEN = { x: 185, y: 241, w: 569, h: 1189 }; // área da tela
-const BLEED = 14; // a tela passa 14 px por baixo da moldura, para não sobrar fresta
-const THUMB = { x: 471, y: 957, w: 320, h: 245, pivotX: 690, pivotY: 1078 };
-const THUMB_ANGLE = { from: -3, to: 12 }; // graus (positivo = ponta do polegar sobe)
-const UI_W = 281; // largura de projeto da tela do app, em px de CSS; é escalada para a largura real
-const UI_H = Math.round((UI_W * SCREEN.h) / SCREEN.w);
-const pct = (value: number, total: number) => `${(value / total) * 100}%`;
-
 // Seção "No Instagram" no estilo do tour do app (Fase 27): à esquerda o texto, com o passo ativo em
 // destaque; à direita um celular que gira devagar enquanto os posts descem, tudo ligado à rolagem da
 // página. No computador a cena fica fixa na tela por alguns "andares" de rolagem; no celular a página
@@ -124,8 +111,6 @@ export function InstagramPhoneTour({
   const reduced = useSyncExternalStore(subscribeReducedMotion, reducedMotionNow, () => false);
   const tourRef = useRef<HTMLDivElement>(null);
   const deviceRef = useRef<HTMLDivElement>(null);
-  const thumbRef = useRef<HTMLDivElement>(null);
-  const uiRef = useRef<HTMLDivElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -150,25 +135,12 @@ export function InstagramPhoneTour({
       }
     }
 
-    // a tela do app é desenhada em 281 px de largura e escalada para caber na tela da foto
-    const ui = uiRef.current;
-    if (ui) ui.style.transform = `scale(${((device.clientWidth * SCREEN.w) / PHOTO.w / UI_W).toFixed(4)})`;
-
     const travel = Math.max(0, feed.scrollHeight - viewport.clientHeight);
     feed.style.transform = `translate3d(0, ${-p * travel}px, 0)`;
     const tilt = reduced ? 0 : (p - 0.5) * 2; // -1 (início) .. 1 (fim)
     const lift = reduced ? 1 : 0.97 + 0.05 * Math.sin(p * Math.PI);
-    device.style.transform = `perspective(1600px) rotateY(${tilt * -8}deg) rotateZ(${tilt * 2.5}deg) scale(${lift})`;
+    device.style.transform = `perspective(1600px) rotateY(${tilt * -10}deg) rotateZ(${tilt * 3.5}deg) scale(${lift})`;
 
-    // Polegar: um "gesto de rolar" a cada ~280 px de feed — arrasta enquanto o feed sobe e, no fim de
-    // cada gesto, volta rápido ao ponto de partida.
-    const thumb = thumbRef.current;
-    if (thumb) {
-      const swipes = clamp(Math.round(travel / 280), 3, 20);
-      const phase = reduced ? 0.4 : p >= 1 ? 0.8 : (p * swipes) % 1;
-      const drag = phase < 0.8 ? phase / 0.8 : 1 - (phase - 0.8) / 0.2;
-      thumb.style.transform = `rotate(${(THUMB_ANGLE.from + (THUMB_ANGLE.to - THUMB_ANGLE.from) * drag).toFixed(2)}deg)`;
-    }
     setActive(clamp(Math.floor(p * stepCount), 0, stepCount - 1));
   }, [reduced, stepCount]);
 
@@ -192,11 +164,6 @@ export function InstagramPhoneTour({
     };
   }, [update]);
 
-  useLayoutEffect(() => {
-    const device = deviceRef.current;
-    const ui = uiRef.current;
-    if (device && ui) ui.style.transform = `scale(${((device.clientWidth * SCREEN.w) / PHOTO.w / UI_W).toFixed(4)})`;
-  }, []);
 
   return (
     <section id="instagram" aria-labelledby="instagram-title" className="bg-background">
@@ -246,60 +213,39 @@ export function InstagramPhoneTour({
               <p className="mt-4 hidden max-w-xs text-xs text-foreground-muted md:block short:hidden">{copy.tapHint}</p>
             </div>
 
-            {/* Celular na mão (foto real): a tela do app fica ATRÁS da foto, que tem a tela vazada. */}
-            <div className="relative mx-auto -my-10 w-[min(22rem,92%)] md:my-0 md:w-[min(29rem,100%,calc((100svh-1rem)*0.5628))]" style={{ perspective: "1600px" }}>
-              <div ref={deviceRef} className="relative aspect-[941/1672] will-change-transform">
-                <div
-                  className="absolute overflow-hidden bg-[#0a0d13]"
-                  style={{ left: pct(SCREEN.x - BLEED, PHOTO.w), top: pct(SCREEN.y - BLEED, PHOTO.h), width: pct(SCREEN.w + BLEED * 2, PHOTO.w), height: pct(SCREEN.h + BLEED * 2, PHOTO.h) }}
-                >
-                  <div
-                    ref={uiRef}
-                    className="absolute origin-top-left"
-                    style={{ left: pct(BLEED, SCREEN.w + BLEED * 2), top: pct(BLEED, SCREEN.h + BLEED * 2), width: UI_W, height: UI_H }}
-                  >
-                    <div className="relative h-full w-full overflow-hidden">
-                      {/* barra de status */}
-                      <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-8 items-end justify-between bg-[#0a0d13] px-7 pb-1 text-[9px] font-medium text-white/80">
-                        <span>9:41</span>
-                        <span className="tracking-widest">●●●</span>
-                      </div>
-                      {/* cabeçalho do app */}
-                      <div aria-hidden className="absolute inset-x-0 top-8 z-10 flex h-8 items-center justify-between border-b border-white/10 bg-[#0a0d13] px-3">
-                        <span className="font-display text-[15px] italic text-white/90">Instagram</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="1.8" className="h-[15px] w-[15px]">
-                          <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                        </svg>
-                      </div>
-                      {/* feed: sobe com a rolagem da página */}
-                      <div ref={viewportRef} className={`absolute inset-x-0 bottom-0 top-16 ${reduced ? "overflow-y-auto" : "overflow-hidden"}`}>
-                        <div ref={feedRef} className="will-change-transform">
-                          {posts.map((post) => (
-                            <PostCard key={post.id} post={post} handle={handle} avatar={avatar} openPost={copy.openPost} videoLabel={copy.videoLabel} />
-                          ))}
-                        </div>
+            {/* Celular: moldura desenhada em CSS; a largura também respeita a altura da janela (notebook). */}
+            <div className="relative mx-auto w-[min(17rem,78%)] md:w-[min(19rem,100%,calc((100svh-6rem)*0.475))]" style={{ perspective: "1600px" }}>
+              <div ref={deviceRef} className="relative will-change-transform">
+                {/* botões laterais */}
+                <span aria-hidden className="absolute -left-[3px] top-[17%] h-8 w-[3px] rounded-l bg-[#1b212c]" />
+                <span aria-hidden className="absolute -left-[3px] top-[24%] h-12 w-[3px] rounded-l bg-[#1b212c]" />
+                <span aria-hidden className="absolute -right-[3px] top-[26%] h-16 w-[3px] rounded-r bg-[#1b212c]" />
+                <div className="rounded-[2.4rem] bg-[#10141d] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.05),0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                  <div className="relative aspect-[560/1214] overflow-hidden rounded-[1.9rem] bg-[#0a0d13]">
+                    {/* ilha e barra de status */}
+                    <span aria-hidden className="absolute left-1/2 top-2 z-20 h-[18px] w-[60px] -translate-x-1/2 rounded-full bg-black" />
+                    <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-9 items-end justify-between bg-[#0a0d13] px-6 pb-1 text-[9px] font-medium text-white/80">
+                      <span>9:41</span>
+                      <span className="tracking-widest">●●●</span>
+                    </div>
+                    {/* cabeçalho do app */}
+                    <div aria-hidden className="absolute inset-x-0 top-9 z-10 flex h-8 items-center justify-between border-b border-white/10 bg-[#0a0d13] px-3">
+                      <span className="font-display text-[15px] italic text-white/90">Instagram</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="1.8" className="h-[15px] w-[15px]">
+                        <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                      </svg>
+                    </div>
+                    {/* feed: sobe com a rolagem da página */}
+                    <div ref={viewportRef} className={`absolute inset-x-0 bottom-0 top-[4.25rem] ${reduced ? "overflow-y-auto" : "overflow-hidden"}`}>
+                      <div ref={feedRef} className="will-change-transform">
+                        {posts.map((post) => (
+                          <PostCard key={post.id} post={post} handle={handle} avatar={avatar} openPost={copy.openPost} videoLabel={copy.videoLabel} />
+                        ))}
                       </div>
                     </div>
+                    {/* reflexo suave no vidro */}
+                    <span aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-br from-white/[0.07] via-transparent to-transparent" />
                   </div>
-                </div>
-
-                {/* foto: celular + mão (tela transparente) */}
-                <Image src="/images/instagram/phone-hand.webp" alt="" width={PHOTO.w} height={PHOTO.h} unoptimized draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" />
-
-                {/* ponta do polegar: pivota na emenda e "rola" a tela */}
-                <div
-                  ref={thumbRef}
-                  aria-hidden
-                  className="pointer-events-none absolute will-change-transform"
-                  style={{
-                    left: pct(THUMB.x, PHOTO.w),
-                    top: pct(THUMB.y, PHOTO.h),
-                    width: pct(THUMB.w, PHOTO.w),
-                    height: pct(THUMB.h, PHOTO.h),
-                    transformOrigin: `${((THUMB.pivotX - THUMB.x) / THUMB.w) * 100}% ${((THUMB.pivotY - THUMB.y) / THUMB.h) * 100}%`,
-                  }}
-                >
-                  <Image src="/images/instagram/phone-thumb.webp" alt="" width={THUMB.w} height={THUMB.h} unoptimized draggable={false} className="h-full w-full select-none" />
                 </div>
               </div>
             </div>
