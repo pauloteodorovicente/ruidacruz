@@ -30,7 +30,7 @@ export async function saveHomeHeroCta(settings: HeroCtaSettings): Promise<{ ok: 
   const { error } = await supabase
     .from("settings")
     .upsert(
-      { key: "home_hero_cta", value: { primary, secondary }, updated_at: new Date().toISOString() },
+      { key: "home_hero_cta", value: { primary, secondary, showPrimary: settings.showPrimary === true }, updated_at: new Date().toISOString() },
       { onConflict: "key" },
     );
   if (error) return { ok: false, error: error.message };

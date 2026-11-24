@@ -160,12 +160,14 @@ export function DynamicHero({
       <div className="bg-background px-6 py-10 md:px-12 flex flex-col items-center text-center gap-4">
         <p className="text-foreground-muted max-w-md">{h("subtitle")}</p>
         <div className="flex flex-wrap justify-center gap-4">
+          {cta.showPrimary && (
           <HeroButton
             href={cta.primary}
             className="border border-border px-6 py-3 text-sm tracking-[0.08em] uppercase text-foreground transition-all hover:border-accent hover:text-accent hover:-translate-y-0.5"
           >
             {h("ctaPrimary")}
           </HeroButton>
+          )}
           <HeroButton
             href={cta.secondary}
             className="cta-talk border border-accent px-6 py-3 text-sm tracking-[0.08em] uppercase text-accent transition-all hover:bg-accent hover:text-background hover:-translate-y-0.5"

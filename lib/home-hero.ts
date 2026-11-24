@@ -13,6 +13,7 @@ function sanitizeCta(value: Partial<HeroCtaSettings> | null | undefined): HeroCt
     primary: value?.primary && isValidHeroHref(value.primary) ? value.primary.trim() : HERO_CTA_DEFAULTS.primary,
     secondary:
       value?.secondary && isValidHeroHref(value.secondary) ? value.secondary.trim() : HERO_CTA_DEFAULTS.secondary,
+    showPrimary: typeof value?.showPrimary === "boolean" ? value.showPrimary : HERO_CTA_DEFAULTS.showPrimary,
   };
 }
 

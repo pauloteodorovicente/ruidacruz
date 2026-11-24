@@ -73,6 +73,7 @@ export function HeroButtonsForm({
 }) {
   const [primary, setPrimary] = useState(initial.primary);
   const [secondary, setSecondary] = useState(initial.secondary);
+  const [showPrimary, setShowPrimary] = useState(initial.showPrimary);
   const [isPending, startTransition] = useTransition();
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -81,15 +82,16 @@ export function HeroButtonsForm({
   const [baseline, setBaseline] = useState(initial);
 
   const valid = isValidHeroHref(primary) && isValidHeroHref(secondary);
-  const unchanged = primary.trim() === baseline.primary && secondary.trim() === baseline.secondary;
+  const unchanged =
+    primary.trim() === baseline.primary && secondary.trim() === baseline.secondary && showPrimary === baseline.showPrimary;
 
   function handleSave() {
     setError(null);
     setSaved(false);
     startTransition(async () => {
-      const result = await onSave({ primary, secondary });
+      const result = await onSave({ primary, secondary, showPrimary });
       if (result.ok) {
-        setBaseline({ primary: primary.trim(), secondary: secondary.trim() });
+        setBaseline({ primary: primary.trim(), secondary: secondary.trim(), showPrimary });
         setSaved(true);
       } else {
         setError(result.error);
@@ -105,6 +107,24 @@ export function HeroButtonsForm({
           Escolha pra onde cada botão leva. O texto do botão continua o mesmo, traduzido nos 7 idiomas.
         </p>
       </div>
+
+      <label className="flex items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          checked={showPrimary}
+          onChange={(e) => {
+            setShowPrimary(e.target.checked);
+            setSaved(false);
+          }}
+          className="mt-1 h-4 w-4 accent-[var(--accent)]"
+        />
+        <span>
+          Mostrar o botão 1 — “Portfólio”
+          <span className="block text-xs text-foreground-muted mt-0.5">
+            Desligado por padrão: o Portfólio está no menu do topo e o Hero fica só com “Falar com Rui”.
+          </span>
+        </span>
+      </label>
 
       <LinkPicker
         title="Botão 1 — “Portfólio”"
@@ -139,6 +159,7 @@ export function HeroButtonsForm({
           onClick={() => {
             setPrimary(HERO_CTA_DEFAULTS.primary);
             setSecondary(HERO_CTA_DEFAULTS.secondary);
+            setShowPrimary(HERO_CTA_DEFAULTS.showPrimary);
             setSaved(false);
           }}
           className="text-xs tracking-[0.08em] uppercase text-foreground-muted hover:text-accent transition-colors"

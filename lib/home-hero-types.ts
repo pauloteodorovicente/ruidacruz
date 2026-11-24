@@ -33,14 +33,21 @@ export type HomeHero = {
 // só o DESTINO é editável no painel (/admin/hero) — achado 08/10: o 2º botão
 // apontava pra "/#contacto", âncora que a Home nunca teve, então não levava a
 // lugar nenhum.
+//
+// "showPrimary" liga/desliga o botão "Portfólio". Desligado por padrão desde a
+// reunião com o Rui de 20/11/2026: o Portfólio passou para o menu do topo e, no
+// Hero, fica só "Falar com Rui". Dá pra religar em /admin/hero. A Home antiga
+// ignora esse campo (guardá-lo não quebra nada).
 export type HeroCtaSettings = {
   primary: string;
   secondary: string;
+  showPrimary: boolean;
 };
 
 export const HERO_CTA_DEFAULTS: HeroCtaSettings = {
   primary: "/#colecao",
   secondary: "/contacto",
+  showPrimary: false,
 };
 
 // Destinos prontos pro dropdown do painel — o Paulo/Rui escolhem sem digitar

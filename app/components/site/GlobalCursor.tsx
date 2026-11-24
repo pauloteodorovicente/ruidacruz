@@ -54,12 +54,23 @@ export function GlobalCursor() {
   if (!enabled) return null;
 
   return (
-    <div
-      ref={dotRef}
-      aria-hidden
-      className={`pointer-events-none fixed top-0 left-0 z-[9990] rounded-full bg-accent transition-[opacity,width,height] duration-200 ease-out ${
-        visible ? "opacity-60" : "opacity-0"
-      } ${active ? "h-6 w-6" : "h-2.5 w-2.5"}`}
-    />
+    // Âncora sem tamanho que segue o mouse; o círculo se centraliza nela e pode crescer à vontade.
+    // Reunião com o Rui (20/11/2026): sobre menus e links a bolinha cresce e mostra o monograma "RC"
+    // (o mesmo do ícone do site). Repouso: o mesmo pontinho de antes.
+    <div ref={dotRef} aria-hidden className="pointer-events-none fixed top-0 left-0 z-[9990] h-0 w-0">
+      <div
+        className={`absolute left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-[opacity,width,height,background-color,border-color] duration-300 ease-out ${
+          visible ? (active ? "opacity-100" : "opacity-60") : "opacity-0"
+        } ${active ? "h-10 w-10 border border-accent/80 bg-background/35" : "h-2.5 w-2.5 border border-transparent bg-accent"}`}
+      >
+        <span
+          className={`font-display text-[12px] font-semibold leading-none tracking-tight text-accent transition-[opacity,transform] duration-300 ease-out ${
+            active ? "scale-100 opacity-100" : "scale-50 opacity-0"
+          }`}
+        >
+          RC
+        </span>
+      </div>
+    </div>
   );
 }

@@ -1,5 +1,8 @@
 {
   "siteNav": {
+    "portfolio": "Portfolio",
+    "guiaComprador": "Guida all'acquisto",
+    "inicio": "Home",
     "sobre": "Informazioni su",
     "contacto": "Contatti",
     "guia": "Guida",
