@@ -56,7 +56,7 @@ export function GlobalCursor() {
   return (
     // Âncora sem tamanho que segue o mouse; o monograma se centraliza nela e pode crescer à vontade.
     // Pedido do Paulo e do Rui (03/12/2026): o próprio ponteiro é o monograma RC (o mesmo do rodapé),
-    // e sobre menus, links e botões ele cresce.
+    // e sobre menus, links e botões ele cresce (fica translúcido para a palavra continuar legível).
     <div ref={dotRef} aria-hidden className="pointer-events-none fixed top-0 left-0 z-[9990] h-0 w-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -64,7 +64,7 @@ export function GlobalCursor() {
         alt=""
         draggable={false}
         className={`absolute left-0 top-0 max-w-none -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_3px_rgba(0,0,0,0.45)] transition-[opacity,width] duration-300 ease-out ${
-          visible ? "opacity-100" : "opacity-0"
+          visible ? (active ? "opacity-60" : "opacity-100") : "opacity-0"
         } ${active ? "w-12" : "w-6"}`}
       />
     </div>
