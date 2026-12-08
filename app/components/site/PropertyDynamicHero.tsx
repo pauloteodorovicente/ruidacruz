@@ -131,7 +131,7 @@ export function PropertyDynamicHero({
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
         <div className="absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-background to-transparent" />
-        <FavoriteButton propertyId={propertyId} className="absolute top-6 right-6 z-10 md:top-8 md:right-8" />
+        <FavoriteButton propertyId={propertyId} className="absolute top-24 right-6 z-10 md:top-28 md:right-8" />
 
         {isVideo && (
           <button
