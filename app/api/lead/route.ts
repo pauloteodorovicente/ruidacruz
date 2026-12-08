@@ -81,9 +81,12 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const name = typeof body?.name === "string" ? body.name.trim() : "";
   const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
-  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const typedMessage = typeof body?.message === "string" ? body.message.trim() : "";
   const rawEmail = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-  const email = /^[^s@]+@[^s@]+.[^s@]+$/.test(rawEmail) && rawEmail.length <= 254 ? rawEmail : "";
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) && rawEmail.length <= 254 ? rawEmail : "";
+  // O e-mail vai também dentro da mensagem: assim aparece na nota do contacto, no aviso que o Rui
+  // recebe e na lista de leads do site (nenhum dos três tem campo próprio para ele).
+  const message = [typedMessage, email && `E-mail: ${email}`].filter(Boolean).join("\n");
   const propertyReference = typeof body?.propertyReference === "string" ? body.propertyReference.trim() : "";
   const propertyTitle = typeof body?.propertyTitle === "string" ? body.propertyTitle.trim() : "";
   const zone = typeof body?.zone === "string" ? body.zone.trim() : "";
