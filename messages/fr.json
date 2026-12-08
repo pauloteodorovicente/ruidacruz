@@ -318,7 +318,8 @@
     "updated": "Dernière mise à jour : 13 novembre 2026",
     "footer": {
       "terms": "Conditions générales",
-      "privacy": "Politique de confidentialité"
+      "privacy": "Politique de confidentialité",
+      "cookies": "Cookies"
     },
     "privacy": {
       "title": "Politique de confidentialité",
@@ -372,7 +373,7 @@
           "title": "7. Cookies et technologies similaires",
           "paragraphs": [
             "Le site enregistre dans votre navigateur des informations simples, telles que la langue, le thème et vos favoris, afin de fonctionner comme vous le souhaitez.",
-            "Vous pouvez également utiliser le Pixel de Meta, qui sert à mesurer l'efficacité des campagnes et à diffuser des publicités plus pertinentes. Vous pouvez limiter ou bloquer ces technologies dans les paramètres de votre navigateur."
+            "Le Pixel Meta, qui sert à mesurer les campagnes et à diffuser des publicités plus pertinentes, n'est activé que si vous l'acceptez dans l'avis sur les cookies. Vous pouvez modifier votre choix à tout moment via « Cookies », en bas du site."
           ]
         },
         {
@@ -463,5 +464,12 @@
         }
       ]
     }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Nous utilisons le Pixel Meta pour mesurer les campagnes et afficher des publicités pertinentes. Il n'est activé que si vous acceptez.",
+    "accept": "Accepter",
+    "necessary": "Nécessaires seulement",
+    "policy": "Politique de confidentialité"
   }
 }

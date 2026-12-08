@@ -318,7 +318,8 @@
     "updated": "Letzte Aktualisierung: 13. November 2026",
     "footer": {
       "terms": "Allgemeine Geschäftsbedingungen",
-      "privacy": "Datenschutzerklärung"
+      "privacy": "Datenschutzerklärung",
+      "cookies": "Cookies"
     },
     "privacy": {
       "title": "Datenschutzerklärung",
@@ -372,7 +373,7 @@
           "title": "7. Cookies und ähnliche Technologien",
           "paragraphs": [
             "Die Website speichert einfache Informationen wie Sprache, Design und Lesezeichen in Ihrem Browser, damit sie so funktioniert, wie Sie es erwarten.",
-            "Sie können auch das Meta-Pixel verwenden, das dazu dient, Kampagnen zu messen und relevantere Anzeigen anzuzeigen. Sie können diese Technologien in den Einstellungen Ihres Browsers einschränken oder blockieren."
+            "Das Meta-Pixel, das dazu dient, Kampagnen zu messen und relevantere Anzeigen zu zeigen, wird nur aktiviert, wenn Sie im Cookie-Hinweis zustimmen. Sie können Ihre Wahl jederzeit unter „Cookies“ am Seitenende ändern."
           ]
         },
         {
@@ -463,5 +464,12 @@
         }
       ]
     }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Wir verwenden das Meta-Pixel, um Kampagnen zu messen und relevante Anzeigen zu zeigen. Es wird nur aktiviert, wenn Sie zustimmen.",
+    "accept": "Akzeptieren",
+    "necessary": "Nur notwendige",
+    "policy": "Datenschutzerklärung"
   }
 }

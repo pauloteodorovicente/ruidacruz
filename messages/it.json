@@ -318,7 +318,8 @@
     "updated": "Ultimo aggiornamento: 13 novembre 2026",
     "footer": {
       "terms": "Termini e condizioni",
-      "privacy": "Informativa sulla privacy"
+      "privacy": "Informativa sulla privacy",
+      "cookies": "Cookie"
     },
     "privacy": {
       "title": "Informativa sulla privacy",
@@ -372,7 +373,7 @@
           "title": "7. Cookie e tecnologie simili",
           "paragraphs": [
             "Il sito memorizza nel tuo browser alcune informazioni di base, come la lingua, il tema e i preferiti, per funzionare come ti aspetti.",
-            "Puoi anche utilizzare Pixel di Meta, che serve a misurare l'efficacia delle campagne e a mostrare annunci più pertinenti. Puoi limitare o bloccare queste tecnologie nelle impostazioni del tuo browser."
+            "Il Pixel di Meta, che serve a misurare le campagne e a mostrare annunci più pertinenti, si attiva solo se lo accetta nell'avviso sui cookie. Può cambiare la scelta in qualsiasi momento da \"Cookie\", in fondo al sito."
           ]
         },
         {
@@ -463,5 +464,12 @@
         }
       ]
     }
+  },
+  "cookies": {
+    "title": "Cookie",
+    "text": "Usiamo il Pixel di Meta per misurare le campagne e mostrare annunci pertinenti. Si attiva solo se accetta.",
+    "accept": "Accetta",
+    "necessary": "Solo necessari",
+    "policy": "Informativa sulla privacy"
   }
 }

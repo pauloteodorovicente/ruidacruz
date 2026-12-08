@@ -318,7 +318,8 @@
     "updated": "Last updated: November 13, 2026",
     "footer": {
       "terms": "Terms and Conditions",
-      "privacy": "Privacy Policy"
+      "privacy": "Privacy Policy",
+      "cookies": "Cookies"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -372,7 +373,7 @@
           "title": "7. Cookies and Similar Technologies",
           "paragraphs": [
             "The website stores simple information in your browser—such as language, theme, and bookmarks—so that it works as you expect.",
-            "You can also use Meta Pixel, which is used to track campaigns and show more relevant ads. You can limit or block these technologies in your browser settings."
+            "The Meta Pixel, used to measure campaigns and show more relevant ads, is only activated if you accept it in the cookie notice. You can change your choice at any time under \"Cookies\" in the site footer."
           ]
         },
         {
@@ -463,5 +464,12 @@
         }
       ]
     }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "We use the Meta Pixel to measure campaigns and show relevant ads. It is only activated if you accept.",
+    "accept": "Accept",
+    "necessary": "Essential only",
+    "policy": "Privacy Policy"
   }
 }

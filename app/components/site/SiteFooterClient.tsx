@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { BRASIL_UI } from "@/lib/brasil-developments";
 import type { AppLocale } from "@/i18n/routing";
+import { OPEN_CONSENT } from "@/lib/consent";
 
 // Handle hardcoded aqui de propósito — lib/business-info.ts (Fase 21) ainda
 // não existe nesta branch (baseada direto na main). Quando a Fase 21 for
@@ -74,6 +75,10 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
         <Link href="/politica-de-privacidade" className="hover:text-foreground/60 transition-colors">
           {legal("privacy")}
         </Link>
+        {" · "}
+        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))} className="hover:text-foreground/60 transition-colors">
+          {legal("cookies")}
+        </button>
       </p>
     </footer>
   );

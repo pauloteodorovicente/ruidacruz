@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import type { MetaPixelSettings } from "@/lib/settings";
+import { useConsent } from "@/lib/consent";
 
 // Casa uma rota atual (ex. "/pt-PT/imoveis/122481641-38") com uma entrada da
 // lista configurada no admin (ex. "/imoveis") — ignora o prefixo de locale.
@@ -14,6 +15,7 @@ function matchesPage(pathname: string, page: string): boolean {
 
 export function MetaPixel({ settings }: { settings: MetaPixelSettings }) {
   const pathname = usePathname();
+  const consent = useConsent();
   // /admin não é tráfego real e não deve poluir os dados do Pixel — exceção
   // fixa, não configurável pelo painel.
   if (pathname?.startsWith("/admin")) return null;
@@ -22,7 +24,8 @@ export function MetaPixel({ settings }: { settings: MetaPixelSettings }) {
     ? true
     : settings.pages.some((page) => matchesPage(pathname ?? "/", page));
 
-  if (!installHere) return null;
+  // O Pixel só é carregado depois de o visitante aceitar no aviso de cookies.
+  if (!installHere || consent !== "all") return null;
 
   return (
     <>
@@ -40,15 +43,6 @@ export function MetaPixel({ settings }: { settings: MetaPixelSettings }) {
           fbq('track', 'PageView');
         `}
       </Script>
-      <noscript>
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          src={`https://www.facebook.com/tr?id=${settings.pixelId}&ev=PageView&noscript=1`}
-          alt=""
-        />
-      </noscript>
     </>
   );
 }

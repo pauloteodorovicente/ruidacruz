@@ -6,6 +6,7 @@ import { RootShell } from "@/app/components/site/RootShell";
 import { HtmlLangSync } from "@/app/components/site/HtmlLangSync";
 import { ViewTransitions } from "@/app/components/site/ViewTransitions";
 import { PageViewTracker } from "@/app/components/site/PageViewTracker";
+import { CookieNotice } from "@/app/components/site/CookieNotice";
 
 // Toda página pública passa por aqui: as institucionais (Home, /sobre,
 // /contacto, /imoveis/*...) e as landings de campanha (Leça, Verdelago, Fase 6,
@@ -33,6 +34,7 @@ export default async function LocaleLayout({
         <HtmlLangSync locale={locale} />
         <PageViewTracker />
         <ViewTransitions>{children}</ViewTransitions>
+        <CookieNotice />
       </NextIntlClientProvider>
     </RootShell>
   );

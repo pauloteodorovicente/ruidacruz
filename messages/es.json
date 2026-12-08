@@ -318,7 +318,8 @@
     "updated": "Última actualización: 13 de noviembre de 2026",
     "footer": {
       "terms": "Términos y condiciones",
-      "privacy": "Política de privacidad"
+      "privacy": "Política de privacidad",
+      "cookies": "Cookies"
     },
     "privacy": {
       "title": "Política de privacidad",
@@ -372,7 +373,7 @@
           "title": "7. Cookies y tecnologías similares",
           "paragraphs": [
             "La página web almacena en tu navegador información básica, como el idioma, el tema y los favoritos, para que funcione tal y como esperas.",
-            "También puedes utilizar el Pixel de Meta, que sirve para medir el rendimiento de las campañas y mostrar anuncios más relevantes. Puedes limitar o bloquear estas tecnologías en la configuración de tu navegador."
+            "El Píxel de Meta, que sirve para medir campañas y mostrar anuncios más relevantes, solo se activa si usted lo acepta en el aviso de cookies. Puede cambiar su elección en cualquier momento en \"Cookies\", al pie del sitio."
           ]
         },
         {
@@ -463,5 +464,12 @@
         }
       ]
     }
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Usamos el Píxel de Meta para medir campañas y mostrar anuncios relevantes. Solo se activa si usted acepta.",
+    "accept": "Aceptar",
+    "necessary": "Solo lo necesario",
+    "policy": "Política de privacidad"
   }
 }
