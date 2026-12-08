@@ -12,7 +12,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Direto", sobre: "Sobre", contacto: "Contacto", guia: "Guia", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort 5 Estrelas", "T2 e T3", "Acesso Direto à Praia", "Elegível para NHR"],
+      tags: ["Resort 5 Estrelas", "T2 e T3", "Acesso Direto à Praia"],
       title: "Onde o Atlântico encontra a tranquilidade do Algarve",
       lede: "Um santuário costeiro entre Altura e a Praia Verde — natureza preservada, serviços de excelência e uma coleção reduzida de residências.",
       priceFrom: "Desde {price}",
@@ -72,7 +72,7 @@ export const content = {
       eyebrow: "Investimento",
       title: "Uma aquisição pensada para render",
       items: [
-        { title: "Residente Não Habitual", text: "Portugal oferece um regime fiscal vantajoso para novos residentes — condições a confirmar com o seu consultor fiscal, mas um fator relevante para quem considera o Algarve como base." },
+        { title: "Enquadramento Fiscal", text: "Portugal tem regimes fiscais específicos para quem passa a residir no país, com condições de acesso que mudaram recentemente — confirme o seu caso com um consultor fiscal antes de decidir." },
         { title: "Programa de Arrendamento", text: "75% da receita líquida de arrendamento fica com o proprietário; os restantes 25% cobrem a gestão da entidade exploradora do resort — sem preocupação operacional da sua parte." },
         { title: "Estrutura de Pagamento", text: "25.000 € de reserva, 25% na assinatura do CPCV, 35% na conclusão da estrutura, e os restantes 40% na escritura pública." },
       ],
@@ -166,7 +166,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Direto", sobre: "Sobre", contacto: "Contato", guia: "Guia", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort Cinco Estrelas", "T2 e T3", "Acesso Direto à Praia", "Elegível para NHR"],
+      tags: ["Resort Cinco Estrelas", "T2 e T3", "Acesso Direto à Praia"],
       title: "Onde o Atlântico encontra a tranquilidade do Algarve",
       lede: "Um santuário costeiro entre Altura e a Praia Verde — natureza preservada, serviços de excelência e uma coleção reduzida de residências.",
       priceFrom: "A partir de {price}",
@@ -226,7 +226,7 @@ export const content = {
       eyebrow: "Investimento",
       title: "Uma aquisição pensada para render",
       items: [
-        { title: "Residente Não Habitual", text: "Portugal oferece um regime fiscal vantajoso para novos residentes — condições a confirmar com o seu consultor fiscal, mas um fator relevante para quem considera o Algarve como base." },
+        { title: "Enquadramento Fiscal", text: "Portugal tem regimes fiscais específicos para quem passa a residir no país, com condições de acesso que mudaram recentemente — confirme o seu caso com um consultor fiscal antes de decidir." },
         { title: "Programa de Arrendamento", text: "75% da receita líquida de arrendamento fica com o proprietário; os restantes 25% cobrem a gestão da entidade exploradora do resort — sem preocupação operacional da sua parte." },
         { title: "Estrutura de Pagamento", text: "25.000 € de reserva, 25% na assinatura do CPCV, 35% na conclusão da estrutura, e os restantes 40% na escritura pública." },
       ],
@@ -320,7 +320,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Direct", sobre: "About", contacto: "Contact", guia: "Guide", faq: "FAQ", vender: "Sell" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["5-Star Resort", "T2 & T3", "Direct Beach Access", "NHR Eligible"],
+      tags: ["5-Star Resort", "T2 & T3", "Direct Beach Access"],
       title: "Where the Atlantic meets the tranquillity of the Algarve",
       lede: "A coastal sanctuary between Altura and Praia Verde — preserved nature, premium services and a limited collection of residences.",
       priceFrom: "From {price}",
@@ -380,7 +380,7 @@ export const content = {
       eyebrow: "Investment",
       title: "An acquisition designed to pay off",
       items: [
-        { title: "Non-Habitual Resident", text: "Portugal offers a favorable tax regime for new residents—conditions to be confirmed with your tax advisor, but an important factor for anyone considering the Algarve as a base." },
+        { title: "Tax Framework", text: "Portugal has specific tax regimes for people who move to the country, with eligibility rules that changed recently — confirm your own case with a tax advisor before deciding." },
         { title: "Rental Program", text: "75% of the net rental income goes to the owner; the remaining 25% covers the resort operator’s management costs—with no operational concerns on your part." },
         { title: "Payment Structure", text: "€25,000 deposit, 25% upon signing the CPCV, 35% upon completion of the structure, and the remaining 40% at the time of the public deed." },
       ],
@@ -474,7 +474,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Directo", sobre: "Acerca de", contacto: "Contacto", guia: "Guía", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort de 5 Estrellas", "T2 y T3", "Acceso Directo a la Playa", "Elegible para NHR"],
+      tags: ["Resort de 5 Estrellas", "T2 y T3", "Acceso Directo a la Playa"],
       title: "Donde el Atlántico se encuentra con la tranquilidad del Algarve",
       lede: "Un santuario costero entre Altura y Praia Verde — naturaleza preservada, servicios de excelencia y una colección reducida de residencias.",
       priceFrom: "Desde {price}",
@@ -534,7 +534,7 @@ export const content = {
       eyebrow: "Inversión",
       title: "Una adquisición pensada para generar beneficios",
       items: [
-        { title: "Residente no habitual", text: "Portugal ofrece un régimen fiscal ventajoso para los nuevos residentes —condiciones que deben confirmarse con su asesor fiscal—, pero es un factor relevante para quienes se plantean establecer su residencia en el Algarve." },
+        { title: "Marco Fiscal", text: "Portugal tiene regímenes fiscales específicos para quienes pasan a residir en el país, con condiciones de acceso que han cambiado recientemente: confirme su caso con un asesor fiscal antes de decidir." },
         { title: "Programa de alquiler", text: "El 75 % de los ingresos netos por alquiler se lo queda el propietario; el 25 % restante cubre los gastos de gestión de la empresa gestora del complejo turístico, sin que ello suponga ninguna preocupación operativa por su parte." },
         { title: "Estructura de pago", text: "25 000 € de reserva, el 25 % al firmar el CPCV, el 35 % al finalizar la estructura y el 40 % restante en la escritura pública." },
       ],
@@ -628,7 +628,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Direct", sobre: "À propos", contacto: "Contact", guia: "Guide", faq: "FAQ", vender: "Vendre" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort 5 Étoiles", "T2 et T3", "Accès Direct à la Plage", "Éligible au statut NHR"],
+      tags: ["Resort 5 Étoiles", "T2 et T3", "Accès Direct à la Plage"],
       title: "Là où l'Atlantique rencontre la tranquillité de l'Algarve",
       lede: "Un sanctuaire côtier entre Altura et Praia Verde — nature préservée, services d'excellence et une collection restreinte de résidences.",
       priceFrom: "À partir de {price}",
@@ -688,7 +688,7 @@ export const content = {
       eyebrow: "Investissement",
       title: "Une acquisition destinée à être rentable",
       items: [
-        { title: "Résident non habituel", text: "Le Portugal propose un régime fiscal avantageux aux nouveaux résidents — des conditions à vérifier auprès de votre conseiller fiscal, mais un élément important à prendre en compte pour ceux qui envisagent de s'installer en Algarve." },
+        { title: "Cadre Fiscal", text: "Le Portugal propose des régimes fiscaux spécifiques à ceux qui s'y installent, avec des conditions d'accès récemment modifiées — vérifiez votre situation avec un conseiller fiscal avant de vous décider." },
         { title: "Programme de location", text: "75 % des revenus nets locatifs reviennent au propriétaire ; les 25 % restants couvrent les frais de gestion de la société exploitante du complexe touristique — sans que vous ayez à vous soucier de l'aspect opérationnel." },
         { title: "Structure de paiement", text: "25 000 € d'acompte, 25 % à la signature du CPCV, 35 % à l'achèvement du gros œuvre, et les 40 % restants lors de la signature de l'acte notarié." },
       ],
@@ -782,7 +782,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp Diretto", sobre: "Informazioni", contacto: "Contatti", guia: "Guida", faq: "FAQ", vender: "Vendere" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort a 5 Stelle", "T2 e T3", "Accesso Diretto alla Spiaggia", "Idoneo per NHR"],
+      tags: ["Resort a 5 Stelle", "T2 e T3", "Accesso Diretto alla Spiaggia"],
       title: "Dove l'Atlantico incontra la tranquillità dell'Algarve",
       lede: "Un santuario costiero tra Altura e Praia Verde — natura preservata, servizi di eccellenza e una collezione ridotta di residenze.",
       priceFrom: "Da {price}",
@@ -842,7 +842,7 @@ export const content = {
       eyebrow: "Investimento",
       title: "Un'acquisizione pensata per generare profitti",
       items: [
-        { title: "Residente non abituale", text: "Il Portogallo offre un regime fiscale vantaggioso per i nuovi residenti — condizioni da verificare con il proprio consulente fiscale, ma un fattore rilevante per chi intende stabilirsi in Algarve." },
+        { title: "Quadro Fiscale", text: "Il Portogallo prevede regimi fiscali specifici per chi vi trasferisce la residenza, con requisiti di accesso cambiati di recente: verifichi il suo caso con un consulente fiscale prima di decidere." },
         { title: "Programma di locazione", text: "Il 75% dei ricavi netti derivanti dalla locazione spetta al proprietario; il restante 25% copre i costi di gestione della società che gestisce il resort — senza che il proprietario debba preoccuparsi degli aspetti operativi." },
         { title: "Struttura dei pagamenti", text: "25.000 € di caparra, il 25% alla firma del CPCV, il 35% al completamento della struttura e il restante 40% all'atto pubblico." },
       ],
@@ -936,7 +936,7 @@ export const content = {
     nav: { whatsapp: "WhatsApp direkt", sobre: "Über", contacto: "Kontakt", guia: "Leitfaden", faq: "FAQ", vender: "Verkaufen" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["5-Sterne-Resort", "T2 & T3", "Direkter Strandzugang", "NHR-berechtigt"],
+      tags: ["5-Sterne-Resort", "T2 & T3", "Direkter Strandzugang"],
       title: "Wo der Atlantik auf die Ruhe der Algarve trifft",
       lede: "Ein Küstenrefugium zwischen Altura und Praia Verde — unberührte Natur, erstklassiger Service und eine begrenzte Auswahl an Residenzen.",
       priceFrom: "Ab {price}",
@@ -996,7 +996,7 @@ export const content = {
       eyebrow: "Investition",
       title: "Eine Anschaffung, die sich auszahlen soll",
       items: [
-        { title: "Nicht-ständiger Einwohner", text: "Portugal bietet neuen Einwohnern ein vorteilhaftes Steuersystem – die genauen Bedingungen sollten Sie mit Ihrem Steuerberater klären, doch dies ist ein wichtiger Faktor für alle, die die Algarve als Wohnsitz in Betracht ziehen." },
+        { title: "Steuerlicher Rahmen", text: "Portugal hat besondere Steuerregelungen für Zuziehende, deren Zugangsbedingungen sich kürzlich geändert haben – klären Sie Ihren Fall vor einer Entscheidung mit einem Steuerberater." },
         { title: "Mietprogramm", text: "75 % der Netto-Mieteinnahmen verbleiben beim Eigentümer; die restlichen 25 % decken die Verwaltungskosten des Resortbetreibers ab – ohne dass Sie sich um den Betrieb kümmern müssen." },
         { title: "Zahlungsstruktur", text: "25.000 € Anzahlung, 25 % bei Unterzeichnung des Vorvertrags (CPCV), 35 % bei Fertigstellung des Rohbaus und die restlichen 40 % bei der notariellen Beurkundung." },
       ],
