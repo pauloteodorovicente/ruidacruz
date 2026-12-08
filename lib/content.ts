@@ -45,7 +45,7 @@ export const content = {
       eyebrow: "A Propriedade",
       paragraphs: [
         "Inserida na zona de proteção da Quinta do Chantre — património arquitetónico classificado — esta moradia integra um loteamento privado e reservado, composto por apenas vinte residências de grande dimensão. Aqui, a privacidade não é um privilégio. É uma condição intrínseca do lugar.",
-        "Inserido num loteamento constituído por 20 lotes de moradias unifamiliares, dos quais 18 já se encontram edificados e habitados, refletindo a consolidação, a tranquilidade e a qualidade residencial da envolvente.",
+        "O loteamento é constituído por 20 lotes de moradias unifamiliares, dos quais 18 já se encontram edificados e habitados, o que reflete a consolidação, a tranquilidade e a qualidade residencial da envolvente.",
         "Implantada num lote de 2.545 m², rodeada por jardins maduros, um lago ornamental e uma piscina interior aquecida, a propriedade foi concebida para quem valoriza espaço, discrição e qualidade de vida sem abdicar da proximidade à cidade.",
         "Assinada pelo arquiteto Manuel Ventura, com paisagismo da arquiteta Marta Cudell, a casa revela uma arquitetura intemporal: volumes amplos, luz natural em todas as divisões e uma ligação permanente ao exterior. Os amplos vãos envidraçados convidam o jardim para dentro de casa, criando ambientes serenos em qualquer estação do ano.",
         "O programa interior foi pensado para uma vida em pleno: um ginásio de 30 m², sala multimédia e sala multiusos, distribuídos pelo rés-do-chão, complementam os cinco quartos e a ampla sala comum do piso superior — espaços com propósito definido, não apenas metragem.",

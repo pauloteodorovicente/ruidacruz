@@ -67,7 +67,8 @@ function PropertyCard({
 }) {
   // "A partir de": menor valor ainda disponível (frações do Verdelago, calculado no
   // servidor — lib/property-typologies.ts). Sem valor calculado, vale o preço do imóvel.
-  const fromPrice = fromPrices[property.id];
+  // One Green Way é um empreendimento: o preço guardado é o do apartamento mais barato.
+  const fromPrice = fromPrices[property.id] ?? (property.reference === "onegreenway" ? (property.price ?? undefined) : undefined);
   // Super-Destaque: cada extra (selo, mais alto, borda, pulsar) liga e desliga no admin.
   const hl = property.card_highlight ? resolveCardHighlightOptions(property.card_highlight_options) : null;
   const shownPrice = fromPrice ?? property.price;

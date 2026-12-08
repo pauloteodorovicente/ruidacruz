@@ -5,21 +5,21 @@ export type Locale = "pt-PT" | "pt-BR" | "en" | "es" | "fr" | "it" | "de";
 export const content = {
   "pt-PT": {
     meta: {
-      title: "Verdelago Resort | Apartamentos T2 e T3 no Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | Apartamentos T2, T3 e T4 no Algarve — Rui Da Cruz",
       description:
-        "Apartamentos T2 e T3 no Verdelago Resort, um empreendimento turístico de 5 estrelas entre Altura e a Praia Verde, Algarve. Acesso direto à praia, SPA, piscinas e Resort Club. Representação por Rui Da Cruz, RE/MAX Collection.",
+        "Apartamentos T2, T3 e T4 no Verdelago Resort, um empreendimento turístico de 5 estrelas entre Altura e a Praia Verde, Algarve. Acesso direto à praia, SPA, piscinas e Resort Club. Representação por Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Direto", sobre: "Sobre", contacto: "Contacto", guia: "Guia", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort 5 Estrelas", "T2 e T3", "Acesso Direto à Praia"],
+      tags: ["Resort 5 Estrelas", "T2 a T4", "Acesso Direto à Praia"],
       title: "Onde o Atlântico encontra a tranquilidade do Algarve",
       lede: "Um santuário costeiro entre Altura e a Praia Verde — natureza preservada, serviços de excelência e uma coleção reduzida de residências.",
       priceFrom: "Desde {price}",
       priceNote: "Apartamentos T2 · Fases 4 a 6",
       specs: [
         { label: "Localização", value: "Altura, Castro Marim" },
-        { label: "Tipologias", value: "T2 e T3" },
+        { label: "Tipologias", value: "T2 a T4" },
         { label: "Certificação", value: "Green Globe · Green Key" },
         { label: "Entrega", value: "Fases 4, 5 e 6" },
       ],
@@ -159,21 +159,21 @@ export const content = {
   },
   "pt-BR": {
     meta: {
-      title: "Verdelago Resort | Apartamentos T2 e T3 no Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | Apartamentos T2, T3 e T4 no Algarve — Rui Da Cruz",
       description:
-        "Apartamentos T2 e T3 no Verdelago Resort, um empreendimento turístico cinco estrelas entre Altura e a Praia Verde, Algarve, Portugal. Acesso direto à praia, spa, piscinas e Resort Club. Representação de Rui Da Cruz, RE/MAX Collection.",
+        "Apartamentos T2, T3 e T4 no Verdelago Resort, um empreendimento turístico cinco estrelas entre Altura e a Praia Verde, Algarve, Portugal. Acesso direto à praia, spa, piscinas e Resort Club. Representação de Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Direto", sobre: "Sobre", contacto: "Contato", guia: "Guia", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort Cinco Estrelas", "T2 e T3", "Acesso Direto à Praia"],
+      tags: ["Resort Cinco Estrelas", "T2 a T4", "Acesso Direto à Praia"],
       title: "Onde o Atlântico encontra a tranquilidade do Algarve",
       lede: "Um santuário costeiro entre Altura e a Praia Verde — natureza preservada, serviços de excelência e uma coleção reduzida de residências.",
       priceFrom: "A partir de {price}",
       priceNote: "Apartamentos T2 · Fases 4 a 6",
       specs: [
         { label: "Localização", value: "Altura, Castro Marim" },
-        { label: "Tipologias", value: "T2 e T3" },
+        { label: "Tipologias", value: "T2 a T4" },
         { label: "Certificação", value: "Green Globe · Green Key" },
         { label: "Entrega", value: "Fases 4, 5 e 6" },
       ],
@@ -313,21 +313,21 @@ export const content = {
   },
   en: {
     meta: {
-      title: "Verdelago Resort | T2 & T3 Apartments in the Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | T2, T3 & T4 Apartments in the Algarve — Rui Da Cruz",
       description:
-        "T2 and T3 apartments at Verdelago Resort, a 5-star tourist development between Altura and Praia Verde, Algarve. Direct beach access, SPA, pools and Resort Club. Represented by Rui Da Cruz, RE/MAX Collection.",
+        "T2, T3 and T4 apartments at Verdelago Resort, a 5-star tourist development between Altura and Praia Verde, Algarve. Direct beach access, SPA, pools and Resort Club. Represented by Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Direct", sobre: "About", contacto: "Contact", guia: "Guide", faq: "FAQ", vender: "Sell" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["5-Star Resort", "T2 & T3", "Direct Beach Access"],
+      tags: ["5-Star Resort", "T2 – T4", "Direct Beach Access"],
       title: "Where the Atlantic meets the tranquillity of the Algarve",
       lede: "A coastal sanctuary between Altura and Praia Verde — preserved nature, premium services and a limited collection of residences.",
       priceFrom: "From {price}",
       priceNote: "T2 Apartments · Phases 4 to 6",
       specs: [
         { label: "Location", value: "Altura, Castro Marim" },
-        { label: "Typologies", value: "T2 & T3" },
+        { label: "Typologies", value: "T2 – T4" },
         { label: "Certification", value: "Green Globe · Green Key" },
         { label: "Delivery", value: "Phases 4, 5 & 6" },
       ],
@@ -467,21 +467,21 @@ export const content = {
   },
   es: {
     meta: {
-      title: "Verdelago Resort | Apartamentos T2 y T3 en el Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | Apartamentos T2, T3 y T4 en el Algarve — Rui Da Cruz",
       description:
-        "Apartamentos T2 y T3 en Verdelago Resort, un complejo turístico de 5 estrellas entre Altura y Praia Verde, Algarve. Acceso directo a la playa, SPA, piscinas y Resort Club. Representación de Rui Da Cruz, RE/MAX Collection.",
+        "Apartamentos T2, T3 y T4 en Verdelago Resort, un complejo turístico de 5 estrellas entre Altura y Praia Verde, Algarve. Acceso directo a la playa, SPA, piscinas y Resort Club. Representación de Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Directo", sobre: "Acerca de", contacto: "Contacto", guia: "Guía", faq: "FAQ", vender: "Vender" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort de 5 Estrellas", "T2 y T3", "Acceso Directo a la Playa"],
+      tags: ["Resort de 5 Estrellas", "T2 a T4", "Acceso Directo a la Playa"],
       title: "Donde el Atlántico se encuentra con la tranquilidad del Algarve",
       lede: "Un santuario costero entre Altura y Praia Verde — naturaleza preservada, servicios de excelencia y una colección reducida de residencias.",
       priceFrom: "Desde {price}",
       priceNote: "Apartamentos T2 · Fases 4 a 6",
       specs: [
         { label: "Ubicación", value: "Altura, Castro Marim" },
-        { label: "Tipologías", value: "T2 y T3" },
+        { label: "Tipologías", value: "T2 a T4" },
         { label: "Certificación", value: "Green Globe · Green Key" },
         { label: "Entrega", value: "Fases 4, 5 y 6" },
       ],
@@ -621,21 +621,21 @@ export const content = {
   },
   fr: {
     meta: {
-      title: "Verdelago Resort | Appartements T2 et T3 en Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | Appartements T2, T3 et T4 en Algarve — Rui Da Cruz",
       description:
-        "Appartements T2 et T3 au Verdelago Resort, un complexe touristique 5 étoiles entre Altura et Praia Verde, en Algarve. Accès direct à la plage, SPA, piscines et Resort Club. Représentation par Rui Da Cruz, RE/MAX Collection.",
+        "Appartements T2, T3 et T4 au Verdelago Resort, un complexe touristique 5 étoiles entre Altura et Praia Verde, en Algarve. Accès direct à la plage, SPA, piscines et Resort Club. Représentation par Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Direct", sobre: "À propos", contacto: "Contact", guia: "Guide", faq: "FAQ", vender: "Vendre" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort 5 Étoiles", "T2 et T3", "Accès Direct à la Plage"],
+      tags: ["Resort 5 Étoiles", "T2 à T4", "Accès Direct à la Plage"],
       title: "Là où l'Atlantique rencontre la tranquillité de l'Algarve",
       lede: "Un sanctuaire côtier entre Altura et Praia Verde — nature préservée, services d'excellence et une collection restreinte de résidences.",
       priceFrom: "À partir de {price}",
       priceNote: "Appartements T2 · Phases 4 à 6",
       specs: [
         { label: "Emplacement", value: "Altura, Castro Marim" },
-        { label: "Typologies", value: "T2 et T3" },
+        { label: "Typologies", value: "T2 à T4" },
         { label: "Certification", value: "Green Globe · Green Key" },
         { label: "Livraison", value: "Phases 4, 5 et 6" },
       ],
@@ -775,21 +775,21 @@ export const content = {
   },
   it: {
     meta: {
-      title: "Verdelago Resort | Appartamenti T2 e T3 in Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | Appartamenti T2, T3 e T4 in Algarve — Rui Da Cruz",
       description:
-        "Appartamenti T2 e T3 al Verdelago Resort, un complesso turistico a 5 stelle tra Altura e Praia Verde, Algarve. Accesso diretto alla spiaggia, SPA, piscine e Resort Club. Rappresentato da Rui Da Cruz, RE/MAX Collection.",
+        "Appartamenti T2, T3 e T4 al Verdelago Resort, un complesso turistico a 5 stelle tra Altura e Praia Verde, Algarve. Accesso diretto alla spiaggia, SPA, piscine e Resort Club. Rappresentato da Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp Diretto", sobre: "Informazioni", contacto: "Contatti", guia: "Guida", faq: "FAQ", vender: "Vendere" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["Resort a 5 Stelle", "T2 e T3", "Accesso Diretto alla Spiaggia"],
+      tags: ["Resort a 5 Stelle", "T2 a T4", "Accesso Diretto alla Spiaggia"],
       title: "Dove l'Atlantico incontra la tranquillità dell'Algarve",
       lede: "Un santuario costiero tra Altura e Praia Verde — natura preservata, servizi di eccellenza e una collezione ridotta di residenze.",
       priceFrom: "Da {price}",
       priceNote: "Appartamenti T2 · Fasi 4-6",
       specs: [
         { label: "Posizione", value: "Altura, Castro Marim" },
-        { label: "Tipologie", value: "T2 e T3" },
+        { label: "Tipologie", value: "T2 a T4" },
         { label: "Certificazione", value: "Green Globe · Green Key" },
         { label: "Consegna", value: "Fasi 4, 5 e 6" },
       ],
@@ -929,21 +929,21 @@ export const content = {
   },
   de: {
     meta: {
-      title: "Verdelago Resort | T2- und T3-Wohnungen an der Algarve — Rui Da Cruz",
+      title: "Verdelago Resort | T2-, T3- und T4-Wohnungen an der Algarve — Rui Da Cruz",
       description:
-        "T2- und T3-Wohnungen im Verdelago Resort, einer 5-Sterne-Ferienanlage zwischen Altura und Praia Verde an der Algarve. Direkter Strandzugang, SPA, Pools und Resort Club. Vertreten von Rui Da Cruz, RE/MAX Collection.",
+        "T2-, T3- und T4-Wohnungen im Verdelago Resort, einer 5-Sterne-Ferienanlage zwischen Altura und Praia Verde an der Algarve. Direkter Strandzugang, SPA, Pools und Resort Club. Vertreten von Rui Da Cruz, RE/MAX Collection.",
     },
     nav: { whatsapp: "WhatsApp direkt", sobre: "Über", contacto: "Kontakt", guia: "Leitfaden", faq: "FAQ", vender: "Verkaufen" },
     hero: { eyebrow: "Verdelago Resort", location: "Altura · Algarve" },
     overview: {
-      tags: ["5-Sterne-Resort", "T2 & T3", "Direkter Strandzugang"],
+      tags: ["5-Sterne-Resort", "T2 – T4", "Direkter Strandzugang"],
       title: "Wo der Atlantik auf die Ruhe der Algarve trifft",
       lede: "Ein Küstenrefugium zwischen Altura und Praia Verde — unberührte Natur, erstklassiger Service und eine begrenzte Auswahl an Residenzen.",
       priceFrom: "Ab {price}",
       priceNote: "T2-Wohnungen · Phasen 4 bis 6",
       specs: [
         { label: "Lage", value: "Altura, Castro Marim" },
-        { label: "Wohnungstypen", value: "T2 & T3" },
+        { label: "Wohnungstypen", value: "T2 – T4" },
         { label: "Zertifizierung", value: "Green Globe · Green Key" },
         { label: "Fertigstellung", value: "Phasen 4, 5 & 6" },
       ],
