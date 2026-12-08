@@ -26,7 +26,7 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
   return (
     <footer className="bg-background text-foreground/50 light:bg-background-raised light:border-t light:border-border px-6 py-8 md:px-12 text-center text-xs leading-relaxed">
       <Image src="/images/rui/assinatura.png" alt="" width={63} height={72} className="mx-auto mb-5 h-14 w-auto opacity-90" />
-      <div className="flex justify-center gap-6 mb-4 text-[11px] tracking-[0.1em] uppercase">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-[11px] tracking-[0.1em] uppercase">
         <Link href="/sobre" className="hover:text-foreground/80 transition-colors">
           {nav("sobre")}
         </Link>
