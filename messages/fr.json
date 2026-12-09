@@ -192,6 +192,13 @@
       "description": "Explorez chaque pièce à votre rythme, où que vous soyez.",
       "open": "Afficher en plein écran",
       "iframeTitle": "Visite virtuelle à 360°"
+    },
+    "listingVideo": {
+      "eyebrow": "Vidéo",
+      "title": "Découvrez le bien en vidéo",
+      "description": "Une visite rapide avant de planifier la vôtre.",
+      "open": "Ouvrir sur YouTube",
+      "iframeTitle": "Vidéo du bien"
     }
   },
   "guiaCompradorEstrangeiro": {

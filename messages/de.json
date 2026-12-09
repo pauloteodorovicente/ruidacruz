@@ -192,6 +192,13 @@
       "description": "Entdecken Sie jeden Bereich in Ihrem eigenen Tempo – von überall aus.",
       "open": "Im Vollbildmodus öffnen",
       "iframeTitle": "360°-Rundgang"
+    },
+    "listingVideo": {
+      "eyebrow": "Video",
+      "title": "Die Immobilie im Video",
+      "description": "Ein kurzer Rundgang, bevor Sie einen Besichtigungstermin vereinbaren.",
+      "open": "Auf YouTube öffnen",
+      "iframeTitle": "Immobilienvideo"
     }
   },
   "guiaCompradorEstrangeiro": {

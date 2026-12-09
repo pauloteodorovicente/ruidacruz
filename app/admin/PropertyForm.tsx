@@ -270,6 +270,19 @@ export function PropertyForm({ property }: { property?: Property }) {
               </p>
             </Field>
           </div>
+          <div className="sm:col-span-2">
+            <Field label="Vídeo do imóvel (link do YouTube)">
+              <input
+                name="video_url"
+                defaultValue={property?.video_url ?? ""}
+                placeholder="https://www.youtube.com/watch?v=..."
+                className={inputClass}
+              />
+              <p className="text-xs text-foreground-muted mt-1.5">
+                Aparece incorporado na ficha, junto da visita virtual. Vazio = sem vídeo.
+              </p>
+            </Field>
+          </div>
         </div>
       </fieldset>
 

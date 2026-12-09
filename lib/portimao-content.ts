@@ -99,7 +99,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Disponibilidade e Valores",
       title: "Arrendamento exclusivo por semana",
-      availability: "Disponível em julho, agosto, setembro e outubro.",
+      availability: "Disponível em junho, julho, agosto, setembro e outubro.",
       checkIn: "Check-in: sábado, a partir das 16h",
       checkOut: "Check-out: sábado, até às 11h",
       periodLabel: "Período",
@@ -159,7 +159,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Disponibilidade e Valores",
       title: "Arrendamento exclusivo por semana",
-      availability: "Disponível em julho, agosto, setembro e outubro.",
+      availability: "Disponível em junho, julho, agosto, setembro e outubro.",
       checkIn: "Check-in: sábado, a partir das 16h",
       checkOut: "Check-out: sábado, até às 11h",
       periodLabel: "Período",
@@ -219,7 +219,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Availability and Prices",
       title: "Exclusive weekly rental",
-      availability: "Available in July, August, September, and October.",
+      availability: "Available in June, July, August, September, and October.",
       checkIn: "Check-in: Saturday, from 4pm",
       checkOut: "Check-out: Saturday, by 11am",
       periodLabel: "Period",
@@ -279,7 +279,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Disponibilidad y precios",
       title: "Alquiler exclusivo por semana",
-      availability: "Disponible en julio, agosto, septiembre y octubre.",
+      availability: "Disponible en junio, julio, agosto, septiembre y octubre.",
       checkIn: "Entrada: sábado, a partir de las 16:00 h",
       checkOut: "Salida: sábado, hasta las 11:00 h",
       periodLabel: "Periodo",
@@ -339,7 +339,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Disponibilité et tarifs",
       title: "Location exclusive à la semaine",
-      availability: "Disponible en juillet, août, septembre et octobre.",
+      availability: "Disponible en juin, juillet, août, septembre et octobre.",
       checkIn: "Arrivée : samedi, à partir de 16 h",
       checkOut: "Départ : samedi, avant 11 h",
       periodLabel: "Période",
@@ -399,7 +399,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Disponibilità e prezzi",
       title: "Affitto esclusivo a settimana",
-      availability: "Disponibile nei mesi di luglio, agosto, settembre e ottobre.",
+      availability: "Disponibile nei mesi di giugno, luglio, agosto, settembre e ottobre.",
       checkIn: "Check-in: sabato, a partire dalle ore 16:00",
       checkOut: "Check-out: sabato, entro le ore 11:00",
       periodLabel: "Periodo",
@@ -459,7 +459,7 @@ export const content: Record<
     pricing: {
       eyebrow: "Verfügbarkeit und Preise",
       title: "Exklusive Vermietung pro Woche",
-      availability: "Verfügbar im Juli, August, September und Oktober.",
+      availability: "Verfügbar im Juni, Juli, August, September und Oktober.",
       checkIn: "Check-in: Samstag, ab 16 Uhr",
       checkOut: "Abreise: Samstag, bis 11 Uhr",
       periodLabel: "Zeitraum",

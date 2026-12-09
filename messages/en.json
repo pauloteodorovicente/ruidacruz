@@ -248,6 +248,13 @@
       "description": "Explore each section at your own pace, from anywhere.",
       "open": "Open in full screen",
       "iframeTitle": "360° Virtual Tour"
+    },
+    "listingVideo": {
+      "eyebrow": "Video",
+      "title": "See the property on video",
+      "description": "A quick walk-through before you book a viewing.",
+      "open": "Open on YouTube",
+      "iframeTitle": "Property video"
     }
   },
   "guiaCompradorEstrangeiro": {

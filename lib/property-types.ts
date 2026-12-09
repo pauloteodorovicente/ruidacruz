@@ -19,6 +19,8 @@ export type Property = {
   slug: string | null;
   // Visita virtual 360° (Floorfy, Matterport...) — seção em destaque na ficha. https:// apenas.
   virtual_tour_url: string | null;
+  // Vídeo do imóvel no YouTube (https://www.youtube.com/watch?v=ID) — incorporado na ficha.
+  video_url: string | null;
   title: string;
   property_type: PropertyType;
   typology: string | null;
@@ -164,4 +166,31 @@ export function localizeProperty(property: Property, translation: PropertyTransl
     description: translation.description ?? property.description,
     highlights: translation.highlights.length > 0 ? translation.highlights : property.highlights,
   };
+}
+
+// Valida o link do vídeo digitado no admin: vazio = sem vídeo; aceita só YouTube
+// (youtu.be/ID, youtube.com/watch?v=ID ou /embed/ID) e guarda sempre na forma
+// https://www.youtube.com/watch?v=ID.
+export function youtubeIdFromUrl(input: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(input.trim());
+  } catch {
+    return null;
+  }
+  const host = url.hostname.replace(/^www\./, "").replace(/^m\./, "");
+  let id: string | null = null;
+  if (host === "youtu.be") id = url.pathname.slice(1);
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    id = url.searchParams.get("v") ?? (url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1] ?? null);
+  }
+  return id && /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : null;
+}
+
+export function normalizeVideoUrl(input: string): string | null {
+  const value = input.trim();
+  if (!value) return null;
+  const id = youtubeIdFromUrl(value);
+  if (!id) throw new Error("O link do vídeo tem de ser do YouTube (youtube.com ou youtu.be).");
+  return "https://www.youtube.com/watch?v=" + id;
 }

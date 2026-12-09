@@ -20,6 +20,7 @@ import { PropertyHero } from "@/app/components/PropertyHero";
 import { PropertyDynamicHero } from "@/app/components/site/PropertyDynamicHero";
 import { PropertyDetails } from "@/app/components/PropertyDetails";
 import { PropertyVirtualTour } from "@/app/components/PropertyVirtualTour";
+import { PropertyVideo } from "@/app/components/PropertyVideo";
 import { PropertyHighlights } from "@/app/components/PropertyHighlights";
 import { PropertyGallery } from "@/app/components/PropertyGallery";
 import { PropertyFloorPlan } from "@/app/components/PropertyFloorPlan";
@@ -46,9 +47,14 @@ function sectionsForMode(
   const sections: Record<SectionId, ReactNode> = {
     details: <PropertyDetails property={property} key="details" />,
     // Visita virtual em destaque (só quando o imóvel tem link).
-    tour: property.virtual_tour_url ? (
-      <PropertyVirtualTour url={property.virtual_tour_url} title={property.title} key="virtual-tour" />
-    ) : null,
+    // O vídeo do YouTube divide o lugar da visita virtual (mesma posição na página).
+    tour:
+      property.virtual_tour_url || property.video_url ? (
+        <div key="tour">
+          {property.video_url ? <PropertyVideo url={property.video_url} title={property.title} /> : null}
+          {property.virtual_tour_url ? <PropertyVirtualTour url={property.virtual_tour_url} title={property.title} /> : null}
+        </div>
+      ) : null,
     architect: property.layout_mode === "arquitetura" ? <ArchitectCredit property={property} key="architect" /> : null,
     highlights: <PropertyHighlights property={property} key="highlights" />,
     gallery: (

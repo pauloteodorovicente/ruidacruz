@@ -192,6 +192,13 @@
       "description": "Explore cada divisão ao seu ritmo, a partir de qualquer lugar.",
       "open": "Abrir em tela cheia",
       "iframeTitle": "Visita virtual 360°"
+    },
+    "listingVideo": {
+      "eyebrow": "Vídeo",
+      "title": "Veja o imóvel em vídeo",
+      "description": "Uma visita rápida ao imóvel, antes de agendar a sua.",
+      "open": "Abrir no YouTube",
+      "iframeTitle": "Vídeo do imóvel"
     }
   },
   "guiaCompradorEstrangeiro": {

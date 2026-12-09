@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { recommendLayoutMode, normalizeSlug, normalizeVirtualTourUrl } from "@/lib/property-types";
+import { recommendLayoutMode, normalizeSlug, normalizeVirtualTourUrl, normalizeVideoUrl } from "@/lib/property-types";
 import { translatePropertyToAllLocales } from "@/lib/translate-property";
 import { findColorTheme } from "@/lib/property-colors";
 
@@ -62,6 +62,7 @@ export async function saveProperty(formData: FormData) {
     municipality: str(formData, "municipality") || null,
     map_url: str(formData, "map_url") || null,
     virtual_tour_url: normalizeVirtualTourUrl(str(formData, "virtual_tour_url")),
+    video_url: normalizeVideoUrl(str(formData, "video_url")),
     price: numOrNull(formData, "price"),
     price_on_application: formData.get("price_on_application") === "on",
     land_area_sqm: numOrNull(formData, "land_area_sqm"),
@@ -172,6 +173,7 @@ export async function duplicateProperty(id: string) {
       slug: null,
       // A cópia não herda a visita virtual do original (é de outro imóvel).
       virtual_tour_url: null,
+      video_url: null,
       // Nem a capa: cover_photo_id aponta pra uma foto do original, não da cópia
       // (a cópia nasce sem fotos) — nula, volta a valer a primeira foto visível.
       cover_photo_id: null,
