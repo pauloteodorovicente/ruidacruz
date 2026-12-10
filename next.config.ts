@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     // Gallery/Lightbox usam quality=90; Next 16 exige declarar quality fora
     // do default [75] explicitamente ou ele avisa (e futuramente bloqueia).
     qualities: [75, 90],
+    // 10/12: a cota de otimização de imagens do plano gratuito da Vercel esgotou e /_next/image passou a
+    // responder 402 (fotos quebradas no site todo). As imagens vão direto do ficheiro, sem otimizador.
+    unoptimized: true,
   },
   // Os PDFs do Verdelago (brochuras e Documentos Comerciais da Fase 6) continuam abrindo nas MESMAS
   // URLs de sempre (/docs/verdelago/<arquivo>.pdf, já enviadas por e-mail), mas passam por
