@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { posterFor, useHeroVideo } from "@/lib/use-hero-video";
+import { imageSrcSet, imageUrl } from "@/lib/image-loader";
+import { HeroVideoControls } from "./HeroVideoControls";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HERO_CTA_DEFAULTS } from "@/lib/home-hero-types";
@@ -37,6 +40,7 @@ export function DynamicHero({
   const textRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const { playing, togglePlay } = useHeroVideo(videoRef);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -90,17 +94,25 @@ export function DynamicHero({
             className="absolute inset-0 h-full w-full object-cover"
             style={itemStyle(items[0])}
             src={items[0].src}
-            autoPlay
+            poster={posterFor(items[0].src)}
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
           />
         )}
 
         {isSingleImage && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={items[0].src} alt={h("title")} className="absolute inset-0 h-full w-full object-cover" style={itemStyle(items[0])} />
+          <img
+            src={imageUrl(items[0].src, 1920)}
+            srcSet={imageSrcSet(items[0].src)}
+            sizes="100vw"
+            fetchPriority="high"
+            alt={h("title")}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={itemStyle(items[0])}
+          />
         )}
 
         {isMosaic && hero && (
@@ -115,7 +127,9 @@ export function DynamicHero({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={i}
-                src={item.src}
+                src={imageUrl(item.src, 1080)}
+                srcSet={imageSrcSet(item.src)}
+                sizes="(max-width: 768px) 100vw, 60vw"
                 alt={h("title")}
                 className="h-full w-full object-cover overflow-hidden"
                 style={{ gridArea: CELL_LETTERS[i], ...itemStyle(item) }}
@@ -128,31 +142,12 @@ export function DynamicHero({
         <div className="absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-background to-transparent" />
 
         {isVideo && (
-          <button
-            onClick={toggleSound}
-            aria-label={muted ? "Ativar som" : "Silenciar"}
-            className="absolute bottom-8 right-6 md:bottom-12 md:right-12 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white hover:border-white transition-colors"
-          >
-            {muted ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M4 9v6h4l5 5V4L8 9H4Z" strokeLinejoin="round" />
-                <path d="M17 8.5a5 5 0 0 1 0 7" strokeLinecap="round" />
-                <path d="M20 6a9 9 0 0 1 0 12" strokeLinecap="round" opacity="0.5" />
-                <path d="M2 2l20 20" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M4 9v6h4l5 5V4L8 9H4Z" strokeLinejoin="round" />
-                <path d="M17 8.5a5 5 0 0 1 0 7" strokeLinecap="round" />
-                <path d="M20 6a9 9 0 0 1 0 12" strokeLinecap="round" />
-              </svg>
-            )}
-          </button>
+          <HeroVideoControls playing={playing} muted={muted} onTogglePlay={togglePlay} onToggleSound={toggleSound} />
         )}
 
-        <div ref={textRef} className="absolute bottom-8 left-6 md:bottom-12 md:left-12 text-white z-10 will-change-transform max-w-xl">
-          <p className="font-body text-xs tracking-[0.25em] uppercase opacity-80 mb-2">{h("eyebrow")}</p>
-          <p className="font-display text-2xl md:text-4xl leading-tight">{h("title")}</p>
+        <div ref={textRef} className="absolute bottom-8 left-6 md:bottom-12 md:left-12 text-white z-10 will-change-transform max-w-[calc(100%-6.5rem)] md:max-w-xl">
+          <p className="font-body text-[11px] md:text-xs tracking-[0.12em] md:tracking-[0.25em] uppercase opacity-80 mb-2">{h("eyebrow")}</p>
+          <h1 className="font-display text-2xl md:text-4xl leading-tight">{h("title")}</h1>
         </div>
       </section>
     </div>

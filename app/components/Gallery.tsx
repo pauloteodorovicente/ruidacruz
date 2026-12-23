@@ -38,7 +38,7 @@ export function Gallery() {
     <section className="bg-background px-6 py-14 md:px-12 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal className="block">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{g.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{g.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-4xl mb-10">{g.title}</h2>
         </Reveal>
         <div

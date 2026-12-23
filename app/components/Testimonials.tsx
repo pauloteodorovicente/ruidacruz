@@ -19,7 +19,7 @@ export function Testimonials({ testimonials }: { testimonials?: Testimonial[] } 
       <Reveal className="mx-auto max-w-5xl block">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-12">
           <div>
-            <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{s.eyebrow}</p>
+            <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{s.eyebrow}</p>
             <h2 className="font-display text-3xl md:text-4xl">{s.title}</h2>
           </div>
           <p className="text-sm text-foreground-muted tracking-wide">★ {s.rating}</p>

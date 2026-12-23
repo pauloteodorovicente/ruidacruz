@@ -16,7 +16,7 @@ export function VerdelagoRelated() {
   return (
     <section className="bg-background-raised px-6 py-14 md:px-12 md:py-20 border-t border-border">
       <Reveal className="mx-auto max-w-5xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{r.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{r.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-10">{r.title}</h2>
 
         <Link

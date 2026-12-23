@@ -2,7 +2,7 @@ import { MetaPixel } from "../MetaPixel";
 import { GlobalCursor } from "./GlobalCursor";
 import { ThemeEnsure } from "./ThemeEnsure";
 import { OrganizationSchema } from "../OrganizationSchema";
-import { getMetaPixelSettings, getGrainSettings } from "@/lib/settings";
+import { getMetaPixelSettings, getGrainSettings, getEyebrowSettings } from "@/lib/settings";
 import { cormorant, dmSans } from "@/app/fonts";
 
 // Evita flash do tema errado no primeiro paint: lê a preferência salva
@@ -29,6 +29,7 @@ const themeInitScript = `
 export async function RootShell({ lang, children }: { lang: string; children: React.ReactNode }) {
   const pixelSettings = await getMetaPixelSettings();
   const grainSettings = await getGrainSettings();
+  const eyebrowSettings = await getEyebrowSettings();
 
   return (
     <html
@@ -43,6 +44,7 @@ export async function RootShell({ lang, children }: { lang: string; children: Re
       <body
         className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300"
         style={{ "--grain-opacity": grainSettings.opacity } as React.CSSProperties}
+        data-eyebrows={eyebrowSettings.show ? "on" : "off"}
       >
         <MetaPixel settings={pixelSettings} />
         <GlobalCursor />

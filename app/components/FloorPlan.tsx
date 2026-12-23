@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context";
 import { Reveal } from "./Reveal";
 import { ZoomableImage } from "./ZoomableImage";
 import { trackEvent } from "@/lib/track-event";
+import { useDialog } from "@/lib/use-dialog";
 
 const floors = [
   {
@@ -35,6 +36,7 @@ export function FloorPlan() {
   const tFloorPlan = useTranslations("property.floorPlan");
   const [active, setActive] = useState<(typeof floors)[number]["id"]>("rc");
   const [open, setOpen] = useState(false);
+  const dialogRef = useDialog(open, () => setOpen(false));
   const current = floors.find((f) => f.id === active)!;
 
   const copy = { ...COPY[locale], credit: "Manuel Ventura Arquitecto" };
@@ -43,7 +45,7 @@ export function FloorPlan() {
     <section className="bg-background-raised px-6 py-10 md:px-12 md:py-14 border-y border-border">
       <Reveal className="mx-auto max-w-4xl flex items-center justify-between flex-wrap gap-4">
         <div>
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-1">{copy.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-1">{copy.eyebrow}</p>
           <p className="font-display text-xl md:text-2xl">{copy.title}</p>
         </div>
         <button
@@ -58,7 +60,7 @@ export function FloorPlan() {
       </Reveal>
 
       {open && (
-        <div
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={copy.title} tabIndex={-1}
           className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 md:p-12"
           onClick={() => setOpen(false)}
         >
@@ -95,7 +97,7 @@ export function FloorPlan() {
           >
             <ZoomableImage key={current.id} src={current.src} alt={`${copy.title} — ${current.label[locale]}`} />
           </div>
-          <p className="mt-3 text-[11px] text-white/40 z-10">{copy.credit}</p>
+          <p className="mt-3 text-[11px] text-white/65 z-10">{copy.credit}</p>
         </div>
       )}
     </section>

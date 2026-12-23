@@ -26,7 +26,7 @@ export function VerdelagoFase6({ available, sold }: { available: number; sold: n
     >
       <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-16 items-start">
         <Reveal className="md:col-span-3 block">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{f.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-3">{f.eyebrow}</p>
           <RevealText text={f.title} className="font-display text-4xl md:text-5xl leading-tight mb-4" />
           <p className="font-display text-xl text-accent mb-8">{f.subtitle}</p>
 

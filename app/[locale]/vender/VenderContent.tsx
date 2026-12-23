@@ -6,12 +6,13 @@ import { Link } from "@/i18n/navigation";
 import { useLeadForm } from "@/lib/use-lead-form";
 import { Honeypot } from "@/app/components/Honeypot";
 import { PhoneField } from "@/app/components/PhoneField";
+import { useDialog } from "@/lib/use-dialog";
 
 const PROPERTY = { reference: "vender-imovel", title: "Quero Vender o Meu Imóvel", zone: null };
 const ITEM_COUNT = 5;
 
 const inputClass =
-  "bg-transparent border border-foreground/20 px-4 py-3 text-sm placeholder:text-foreground/40 focus:border-accent outline-none transition-colors w-full";
+  "bg-transparent border border-foreground/20 px-4 py-3 text-base md:text-sm focus:border-accent focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent outline-none transition-colors w-full";
 
 // Página "Senhor proprietário Está a Pensar Vender?" (pedido do Rui no grupo, 11/11): artigo sobre os
 // documentos para vender e um botão que abre um formulário (nome, e-mail, telefone, observações).
@@ -23,15 +24,15 @@ export function VenderContent() {
   const { status, handleSubmit } = useLeadForm(PROPERTY);
   const firstField = useRef<HTMLInputElement>(null);
 
+  // Antes do efeito abaixo, para guardar o botão que abriu a janela.
+  const dialogRef = useDialog(open, () => setOpen(false));
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     firstField.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
   }, [open]);
@@ -48,8 +49,8 @@ export function VenderContent() {
 
   return (
     <>
-      <article className="mx-auto max-w-3xl px-6">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3 text-center">{v("eyebrow")}</p>
+      <article className="mx-auto max-w-2xl px-6">
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-3 text-center">{v("eyebrow")}</p>
         <h1 className="font-display text-3xl md:text-5xl text-center mb-12">{v("title")}</h1>
 
         <h2 className="font-display text-2xl md:text-3xl mb-6">{v("article.headline")}</h2>
@@ -100,6 +101,8 @@ export function VenderContent() {
           onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
         >
           <div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={v("cta")}
@@ -129,21 +132,25 @@ export function VenderContent() {
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
                 <Honeypot />
-                <input ref={firstField} name="name" required placeholder={t("name")} className={inputClass} />
-                <input name="email" type="email" required placeholder={v("form.email")} className={inputClass} />
+                <label className="flex flex-col gap-1.5 text-xs text-foreground/75">
+                  {t("name")}
+                  <input ref={firstField} name="name" required autoComplete="name" className={inputClass} />
+                </label>
+                <label className="flex flex-col gap-1.5 text-xs text-foreground/75">
+                  {v("form.email")}
+                  <input name="email" type="email" required autoComplete="email" className={inputClass} />
+                </label>
                 <PhoneField
                   locale={locale}
                   countryAriaLabel={t("countryCode")}
                   invalidMessage={t("phoneInvalid")}
                   tone="theme"
                 />
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder={v("form.notes")}
-                  className={`${inputClass} resize-none`}
-                />
-                <label className="flex items-start gap-2 text-[11px] text-foreground/50 leading-relaxed mt-1">
+                <label className="flex flex-col gap-1.5 text-xs text-foreground/75">
+                  {v("form.notes")}
+                  <textarea name="message" rows={4} className={`${inputClass} resize-none`} />
+                </label>
+                <label className="flex items-start gap-2 text-[11px] text-foreground/65 leading-relaxed mt-1">
                   <input type="checkbox" name="consent" required className="mt-0.5" />
                   <span>
                     {v.rich("form.consent", {
@@ -168,7 +175,7 @@ export function VenderContent() {
                   {status === "submitting" ? t("submitting") : v("form.submit")}
                 </button>
                 {status === "error" && (
-                  <p className="text-sm text-red-400 light:text-red-700 text-center">{t("error")}</p>
+                  <p role="alert" className="text-sm text-red-400 light:text-red-700 text-center">{t("error")}</p>
                 )}
               </form>
             )}

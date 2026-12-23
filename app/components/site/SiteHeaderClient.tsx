@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { ThemeToggle } from "@/app/components/ThemeToggle";
+import { SiteThemeToggle } from "@/app/components/ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MobileMenu } from "./MobileMenu";
 
 // Equivalente ao Header.tsx original, mas para as páginas institucionais
 // roteadas por idioma (next-intl) — não pode compartilhar componente com o
@@ -96,10 +97,19 @@ export function SiteHeaderClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
       </nav>
       <div className="flex shrink-0 items-center gap-5">
         <LanguageSwitcher overHero={overHero} />
-        <span className="opacity-30">·</span>
+        <span className="hidden opacity-30 md:inline">·</span>
         <span className={`flex h-[18px] w-[18px] items-center justify-center ${overHero ? "drop-shadow-sm" : ""}`}>
-          <ThemeToggle />
+          <SiteThemeToggle />
         </span>
+        <MobileMenu
+          links={[
+            { href: "/portfolio", label: t("portfolio") },
+            { href: "/sobre", label: t("sobre") },
+            ...(sellerCtaEnabled ? [{ href: "/vender", label: t("vender"), highlight: true }] : []),
+            { href: "/guia-comprador-estrangeiro", label: t("guiaComprador") },
+            { href: "/contacto", label: t("contacto") },
+          ]}
+        />
       </div>
     </header>
   );

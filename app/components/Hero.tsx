@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/lib/language-context";
+import { useHeroVideo } from "@/lib/use-hero-video";
+import { imageUrl } from "@/lib/image-loader";
+import { HeroVideoControls } from "./site/HeroVideoControls";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -12,6 +15,7 @@ export function Hero() {
   const [muted, setMuted] = useState(true);
   const [videoEnded, setVideoEnded] = useState(false);
   const [autoplayVideo, setAutoplayVideo] = useState(true);
+  const { playing, togglePlay } = useHeroVideo(videoRef);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -67,11 +71,10 @@ export function Hero() {
             ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${videoEnded ? "opacity-0" : "opacity-100"}`}
             src="/videos/hero.mp4"
-            poster="/images/leca-do-balio/01-hero-fachada.jpg"
-            autoPlay
+            poster={imageUrl("/images/leca-do-balio/01-hero-fachada.jpg", 1920)}
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             onEnded={() => setVideoEnded(true)}
           />
         )}
@@ -97,26 +100,7 @@ export function Hero() {
         <div className="absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-background to-transparent" />
 
         {autoplayVideo && !videoEnded && (
-          <button
-            onClick={toggleSound}
-            aria-label={muted ? "Ativar som" : "Silenciar"}
-            className="absolute bottom-8 right-6 md:bottom-12 md:right-12 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white hover:border-white transition-colors"
-          >
-            {muted ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M4 9v6h4l5 5V4L8 9H4Z" strokeLinejoin="round" />
-                <path d="M17 8.5a5 5 0 0 1 0 7" strokeLinecap="round" />
-                <path d="M20 6a9 9 0 0 1 0 12" strokeLinecap="round" opacity="0.5" />
-                <path d="M2 2l20 20" strokeLinecap="round" />
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M4 9v6h4l5 5V4L8 9H4Z" strokeLinejoin="round" />
-                <path d="M17 8.5a5 5 0 0 1 0 7" strokeLinecap="round" />
-                <path d="M20 6a9 9 0 0 1 0 12" strokeLinecap="round" />
-              </svg>
-            )}
-          </button>
+          <HeroVideoControls playing={playing} muted={muted} onTogglePlay={togglePlay} onToggleSound={toggleSound} />
         )}
 
         <div

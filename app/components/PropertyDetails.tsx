@@ -88,7 +88,7 @@ export function PropertyDetails({ property }: { property: Property }) {
                 {p("energyCertificate")}: <span className="font-display text-foreground">{property.energy_certificate}</span>
               </p>
             )}
-            <p className="text-[10px] tracking-[0.06em] text-foreground-muted/60 mb-8">
+            <p className="text-[11px] tracking-[0.06em] text-foreground-muted mb-8">
               {p("reference")} {property.reference}
             </p>
 
@@ -98,7 +98,7 @@ export function PropertyDetails({ property }: { property: Property }) {
               </div>
               <div>
                 <p className="font-display text-sm leading-tight">{p("agentName")}</p>
-                <p className="text-[11px] text-foreground-muted leading-tight">{p("agentTitle")}</p>
+                <p className="text-[11px] text-foreground-muted leading-snug">{p("agentTitle")}</p>
               </div>
             </div>
 

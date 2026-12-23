@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Reveal } from "./Reveal";
 import { trackEvent } from "@/lib/track-event";
 import type { PropertyFloorplan } from "@/lib/property-types";
+import { useDialog } from "@/lib/use-dialog";
 
 // Versão genérica do FloorPlan.tsx da Leça do Balio — nº de pisos vem do
 // banco (property_floorplans), não fixo em 2. Sem plantas cadastradas, a
@@ -20,6 +21,7 @@ export function PropertyFloorPlan({
   const t = useTranslations("property.floorPlan");
   const [activeId, setActiveId] = useState(floorplans[0]?.id);
   const [open, setOpen] = useState(false);
+  const dialogRef = useDialog(open, () => setOpen(false));
   const current = floorplans.find((f) => f.id === activeId);
 
   if (floorplans.length === 0 || !current) return null;
@@ -34,7 +36,7 @@ export function PropertyFloorPlan({
     <section className="bg-background-raised px-6 py-10 md:px-12 md:py-14 border-y border-border">
       <Reveal className="mx-auto max-w-4xl flex items-center justify-between flex-wrap gap-4">
         <div>
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-1">{copy.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-1">{copy.eyebrow}</p>
           <p className="font-display text-xl md:text-2xl">{copy.title}</p>
         </div>
         <button
@@ -49,7 +51,7 @@ export function PropertyFloorPlan({
       </Reveal>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 md:p-12" onClick={() => setOpen(false)}>
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t("title")} tabIndex={-1} className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 md:p-12" onClick={() => setOpen(false)}>
           <button
             onClick={() => setOpen(false)}
             aria-label={t("close")}

@@ -7,6 +7,7 @@ import { HtmlLangSync } from "@/app/components/site/HtmlLangSync";
 import { ViewTransitions } from "@/app/components/site/ViewTransitions";
 import { PageViewTracker } from "@/app/components/site/PageViewTracker";
 import { CookieNotice } from "@/app/components/site/CookieNotice";
+import { SkipLink } from "@/app/components/site/SkipLink";
 
 // Toda página pública passa por aqui: as institucionais (Home, /sobre,
 // /contacto, /imoveis/*...) e as landings de campanha (Leça, Verdelago, Fase 6,
@@ -31,6 +32,7 @@ export default async function LocaleLayout({
   return (
     <RootShell lang={locale}>
       <NextIntlClientProvider>
+        <SkipLink />
         <HtmlLangSync locale={locale} />
         <PageViewTracker />
         <ViewTransitions>{children}</ViewTransitions>

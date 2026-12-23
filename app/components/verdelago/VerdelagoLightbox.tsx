@@ -3,6 +3,8 @@
 import { useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
+import { useDialog } from "@/lib/use-dialog";
+import { useTranslations } from "next-intl";
 
 // Vídeo de apresentação do empreendimento, o do canal do próprio Rui
 // ("VERDELAGO RESORT – PRAIA VERDE, ALTURA, ALGARVE", 3:20) — pedido dele
@@ -23,6 +25,7 @@ type LightboxProps = {
 };
 
 export function VerdelagoLightbox({ open, index, onIndexChange, onClose }: LightboxProps) {
+  const viewerLabel = useTranslations("media")("viewer");
   const { locale, t, photos } = useVerdelagoLanguage();
   const lb = t.lightbox;
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -40,7 +43,6 @@ export function VerdelagoLightbox({ open, index, onIndexChange, onClose }: Light
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     }
@@ -67,11 +69,13 @@ export function VerdelagoLightbox({ open, index, onIndexChange, onClose }: Light
     strip.scrollBy({ left: direction * pageAmount, behavior: "smooth" });
   }
 
+  const dialogRef = useDialog(open, onClose);
+
   if (!open) return null;
   const current = items[index];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={viewerLabel} tabIndex={-1} className="fixed inset-0 z-50 bg-black/95 flex flex-col outline-none">
       <button
         onClick={onClose}
         aria-label={lb.close}
@@ -79,7 +83,7 @@ export function VerdelagoLightbox({ open, index, onIndexChange, onClose }: Light
       >
         ×
       </button>
-      <span className="absolute top-6 left-6 z-10 text-white/50 text-xs tracking-[0.1em]">
+      <span className="absolute top-6 left-6 z-10 text-white/65 text-xs tracking-[0.1em]">
         {index + 1} / {items.length}
       </span>
 

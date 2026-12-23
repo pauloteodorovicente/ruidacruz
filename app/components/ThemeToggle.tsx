@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
-export function ThemeToggle() {
+const PT_LABELS = { toLight: "Mudar para tema claro", toDark: "Mudar para tema escuro" };
+
+// O admin usa este botão fora do sistema de idiomas: por isso ele não pode depender de traduções.
+// No site público usa-se o SiteThemeToggle, abaixo.
+export function ThemeToggle({ labels = PT_LABELS }: { labels?: typeof PT_LABELS }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
@@ -23,8 +28,8 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={theme === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro"}
-      className="text-current hover:text-accent transition-colors"
+      aria-label={theme === "dark" ? labels.toLight : labels.toDark}
+      className="relative before:absolute before:-inset-3 before:content-[''] text-current hover:text-accent transition-colors"
     >
       {theme === "dark" ? (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -38,4 +43,9 @@ export function ThemeToggle() {
       )}
     </button>
   );
+}
+
+export function SiteThemeToggle() {
+  const t = useTranslations("themeToggle");
+  return <ThemeToggle labels={{ toLight: t("toLight"), toDark: t("toDark") }} />;
 }

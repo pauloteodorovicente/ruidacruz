@@ -18,7 +18,7 @@ export async function LegalPage({ locale, kind }: { locale: string; kind: "terms
       <main className="flex-1 pt-32 pb-20">
         <article className="mx-auto max-w-3xl px-6">
           <h1 className="font-display text-3xl md:text-4xl mb-3">{t(`${kind}.title`)}</h1>
-          <p className="text-xs text-foreground/50 mb-8">{t("updated")}</p>
+          <p className="text-xs text-foreground/65 mb-8">{t("updated")}</p>
           <p className="text-base leading-relaxed text-foreground/80 mb-10">{t(`${kind}.intro`)}</p>
           {sections.map((s) => (
             <section key={s.title} className="mb-8">

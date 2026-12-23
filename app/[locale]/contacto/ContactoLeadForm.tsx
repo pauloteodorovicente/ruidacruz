@@ -8,6 +8,7 @@ export function ContactoLeadForm() {
 
   return (
     <SiteLeadForm
+      headingLevel="h1"
       property={{ reference: "contacto-geral", title: "Contacto Geral", zone: null }}
       heading={{ eyebrow: c("eyebrow"), title: c("title"), subtitle: c("subtitle"), submitLabel: c("submit") }}
     />

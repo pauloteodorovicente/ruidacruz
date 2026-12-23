@@ -66,7 +66,7 @@ export async function InstagramSection({ locale }: { locale: string }) {
     <section id="instagram" aria-labelledby="instagram-title" className="bg-background px-6 py-14 md:px-12 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-10 block max-w-xl text-center">
-          <p className="mb-2 text-xs uppercase tracking-[0.25em] text-accent">{t("eyebrow")}</p>
+          <p className="eyebrow mb-2 text-xs uppercase tracking-[0.25em] text-accent">{t("eyebrow")}</p>
           <h2 id="instagram-title" className="mb-3 font-display text-3xl md:text-4xl">
             {t("title")}
           </h2>

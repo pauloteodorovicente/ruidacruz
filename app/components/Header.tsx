@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/lib/language-context";
-import { ThemeToggle } from "./ThemeToggle";
+import { SiteThemeToggle } from "./ThemeToggle";
 import { LanguageFlagMenu } from "./LanguageFlagMenu";
 
 export function Header({ sellerCtaEnabled = false }: { sellerCtaEnabled?: boolean }) {
@@ -74,7 +74,7 @@ export function Header({ sellerCtaEnabled = false }: { sellerCtaEnabled?: boolea
         <LanguageFlagMenu locale={locale} onSelect={setLocale} ariaLabel={tLang("label")} overHero={overHero} />
         <span className="opacity-30">·</span>
         <span className={`flex h-[18px] w-[18px] items-center justify-center ${overHero ? "drop-shadow-sm" : ""}`}>
-          <ThemeToggle />
+          <SiteThemeToggle />
         </span>
       </div>
     </header>

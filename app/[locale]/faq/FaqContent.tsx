@@ -14,7 +14,7 @@ export function FaqContent() {
 
   return (
     <Reveal className="block">
-      <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2 text-center">{f("eyebrow")}</p>
+      <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2 text-center">{f("eyebrow")}</p>
       <h1 className="font-display text-3xl md:text-4xl mb-6 text-center">{f("title")}</h1>
       <p className="font-body text-base md:text-lg leading-relaxed text-foreground-muted text-center max-w-2xl mx-auto mb-14">
         {f("intro")}

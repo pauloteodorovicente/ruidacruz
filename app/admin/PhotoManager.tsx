@@ -18,6 +18,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { resolveCover } from "@/lib/cover";
 import type { PropertyPhoto } from "@/lib/property-types";
+import { shrinkPhoto } from "@/lib/shrink-image";
 
 // Desloca por uma "linha inteira" nas setinhas de cima/baixo — referência de
 // desktop (grid de 4 colunas); no mobile (2 colunas) o efeito é pular 2
@@ -107,6 +108,8 @@ export function PhotoManager({
     setError(null);
     startTransition(async () => {
       try {
+        const cover = formData.get("cover");
+        if (cover instanceof File && cover.size > 0) formData.set("cover", await shrinkPhoto(cover));
         await uploadCoverPhoto(propertyId, propertyReference, formData);
         if (coverInputRef.current) coverInputRef.current.value = "";
       } catch (e) {
@@ -165,7 +168,13 @@ export function PhotoManager({
     setError(null);
     startTransition(async () => {
       try {
-        await uploadPhotos(propertyId, propertyReference, formData);
+        // Uma foto de cada vez, já reduzida: várias juntas passavam o limite de envio do servidor.
+        for (const original of formData.getAll("files")) {
+          if (!(original instanceof File) || original.size === 0) continue;
+          const single = new FormData();
+          single.append("files", await shrinkPhoto(original));
+          await uploadPhotos(propertyId, propertyReference, single);
+        }
         if (fileInputRef.current) fileInputRef.current.value = "";
       } catch (e) {
         setError(e instanceof Error ? e.message : "Falha ao enviar fotos.");
@@ -416,7 +425,7 @@ export function PhotoManager({
           aria-label="Adicionar vídeo à galeria"
         />
         <span className="text-xs text-foreground-muted">
-          {videoStatus || "Adicionar vídeo à galeria (MP4 ou WebM). Ele entra como uma mídia como as fotos: dá para reordenar, arquivar e destacar."}
+          {videoStatus || "Adicionar vídeo à galeria (MP4 ou WebM). Ele entra como uma mídia como as fotos: dá para reordenar, arquivar e destacar. Ideal: até 10 MB (cerca de 1 minuto em 720p); vídeos maiores deixam o site lento e gastam a cota."}
         </span>
       </div>
       {error && <p className="text-sm" style={{ color: "#a13f3f" }}>{error}</p>}

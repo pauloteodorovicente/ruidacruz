@@ -10,7 +10,7 @@ export function SobreContent() {
 
   return (
     <Reveal className="block text-center">
-      <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{s("eyebrow")}</p>
+      <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{s("eyebrow")}</p>
       <h1 className="font-display text-3xl md:text-4xl mb-4">{s("title")}</h1>
       <div className="flex flex-wrap justify-center gap-2 mb-10">
         {credentials.map((c) => (

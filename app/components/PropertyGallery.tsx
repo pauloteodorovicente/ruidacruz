@@ -103,14 +103,16 @@ export function PropertyGallery({
           onMouseMove={handleMouseMove}
           className="relative grid grid-flow-dense grid-cols-2 md:grid-cols-3 gap-2 md:gap-3"
         >
-          {shown.map((tile) => (
-            <div
+          {shown.map((tile, index) => (
+            <button
+              type="button"
+              aria-label={`${alt} (${index + 1}/${shown.length})`}
               key={tile.key}
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
               data-gallery-cursor
               data-featured={tile.featured ? "true" : undefined}
-              className={`relative aspect-square overflow-hidden md:cursor-none cursor-pointer ${
+              className={`relative aspect-square overflow-hidden md:cursor-none cursor-pointer focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 ${
                 tile.featured ? "col-span-2 row-span-2" : ""
               }`}
               onClick={() => openTile(tile)}
@@ -146,7 +148,7 @@ export function PropertyGallery({
                   </span>
                 </>
               )}
-            </div>
+            </button>
           ))}
 
           <div

@@ -22,7 +22,7 @@ export function PropertyLocation({ property }: { property: Property }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent("map_view", property.reference)}
-          className="inline-block text-sm tracking-[0.05em] uppercase text-accent border-b border-accent pb-0.5 hover:text-accent-strong transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+          className="py-1.5 inline-block text-sm tracking-[0.05em] uppercase text-accent border-b border-accent pb-0.5 hover:text-accent-strong transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
         >
           {p("mapLink")} →
         </a>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { GalleryPhoto } from "@/lib/admin-gallery";
 import { uploadHeroMedia } from "../hero-actions";
+import { shrinkPhoto } from "@/lib/shrink-image";
 
 type Tab = "galeria" | "upload" | "url";
 
@@ -29,7 +30,7 @@ export function MediaPickerModal({
     setError(null);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await shrinkPhoto(file));
       const publicUrl = await uploadHeroMedia(formData);
       onSelect(publicUrl);
     } catch (err) {

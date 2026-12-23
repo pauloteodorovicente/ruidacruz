@@ -12,7 +12,7 @@ export function VerdelagoInvestment() {
   return (
     <section className="bg-background px-6 py-14 md:px-12 md:py-20">
       <Reveal className="mx-auto max-w-5xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{inv.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{inv.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-10">{inv.title}</h2>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">

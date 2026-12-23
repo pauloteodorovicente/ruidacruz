@@ -14,7 +14,7 @@ export function PropertyVideo({ url, title }: { url: string; title: string }) {
   return (
     <section className="bg-background px-6 py-14 md:px-12 md:py-20">
       <Reveal className="mx-auto max-w-6xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{p("eyebrow")}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{p("eyebrow")}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-3">{p("title")}</h2>
         <p className="text-sm text-foreground-muted mb-8 max-w-xl">{p("description")}</p>
         <div className="relative aspect-video w-full overflow-hidden border border-border bg-background-raised">

@@ -95,7 +95,7 @@ function PropertyCard({
           <SignatureCover />
         )}
         {hl?.badge && (
-          <span className="absolute top-3 left-3 z-10 bg-accent px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-background">
+          <span className="absolute top-3 left-3 z-10 bg-accent px-2.5 py-1 text-[11px] font-medium tracking-[0.14em] uppercase text-background">
             {c("featuredBadge")}
           </span>
         )}
@@ -104,7 +104,7 @@ function PropertyCard({
       <div className={hl?.taller ? "p-7" : "p-5"}>
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs tracking-[0.15em] uppercase text-foreground-muted">{property.zone}</p>
-          <span className="shrink-0 text-[10px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
+          <span className="shrink-0 text-[11px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
             {p(`businessTypeTags.${property.business_type}`)}
           </span>
         </div>
@@ -151,7 +151,7 @@ function ExtraCard({ card, onDragClick }: { card: BrasilHomeCard; onDragClick?: 
       <div className="p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs tracking-[0.15em] uppercase text-foreground-muted">{card.zone}</p>
-          <span className="shrink-0 text-[10px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
+          <span className="shrink-0 text-[11px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
             Brasil
           </span>
         </div>
@@ -343,7 +343,7 @@ export function CuratedCollection({
       <div className={useCarousel ? "" : "mx-auto max-w-6xl"}>
         {!hideHeading && (
           <Reveal className={`block ${useCarousel ? "mx-auto max-w-6xl px-6 md:px-12" : ""}`}>
-            <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{c("eyebrow")}</p>
+            <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{c("eyebrow")}</p>
             <h2 className="font-display text-3xl md:text-4xl mb-10">{c("title")}</h2>
           </Reveal>
         )}

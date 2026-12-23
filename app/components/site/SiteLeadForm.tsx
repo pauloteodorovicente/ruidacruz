@@ -17,7 +17,16 @@ type Heading = { eyebrow: string; title: string; subtitle: string; submitLabel?:
 // faixa fica clara em vez de continuar escura embaixo da página (achado
 // 28/08), e acompanha a paleta de cor da página quando o imóvel tem uma. No
 // tema escuro as variáveis valem os mesmos tons de antes — nada muda.
-export function SiteLeadForm({ property, heading }: { property?: LeadFormProperty; heading?: Heading }) {
+export function SiteLeadForm({
+  property,
+  heading,
+  headingLevel: Title = "h2",
+}: {
+  property?: LeadFormProperty;
+  heading?: Heading;
+  // O Contacto usa "h1": é o título da página.
+  headingLevel?: "h1" | "h2";
+}) {
   const t = useTranslations("leadForm");
   const locale = useLocale();
   const h = heading ?? {
@@ -34,8 +43,8 @@ export function SiteLeadForm({ property, heading }: { property?: LeadFormPropert
       className="bg-background text-foreground px-6 pt-16 pb-28 md:px-12 md:py-24 light:border-t light:border-border"
     >
       <Reveal className="mx-auto max-w-xl text-center block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{h.eyebrow}</p>
-        <h2 className="font-display text-3xl md:text-4xl mb-3">{h.title}</h2>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-3">{h.eyebrow}</p>
+        <Title className="font-display text-3xl md:text-4xl mb-3">{h.title}</Title>
         <p className="text-sm text-foreground/60 mb-10">{h.subtitle}</p>
 
         {status === "success" ? (
@@ -50,20 +59,16 @@ export function SiteLeadForm({ property, heading }: { property?: LeadFormPropert
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
             <Honeypot />
-            <input
-              name="name"
-              required
-              placeholder={t("name")}
-              className="bg-transparent border border-foreground/20 px-4 py-3 text-sm placeholder:text-foreground/40 focus:border-accent outline-none transition-colors"
-            />
+            <label className="flex flex-col gap-1.5 text-xs text-foreground/75">
+              {t("name")}
+              <input name="name" required autoComplete="name" className="bg-transparent border border-foreground/20 px-4 py-3 text-base md:text-sm focus:border-accent focus-visible:outline-accent outline-none focus-visible:outline-2 focus-visible:outline-solid transition-colors" />
+            </label>
             <PhoneField locale={locale} countryAriaLabel={t("countryCode")} invalidMessage={t("phoneInvalid")} tone="theme" />
-            <textarea
-              name="message"
-              rows={3}
-              placeholder={t("message")}
-              className="bg-transparent border border-foreground/20 px-4 py-3 text-sm placeholder:text-foreground/40 focus:border-accent outline-none transition-colors resize-none"
-            />
-            <label className="flex items-start gap-2 text-[11px] text-foreground/50 leading-relaxed mt-1">
+            <label className="flex flex-col gap-1.5 text-xs text-foreground/75">
+              {t("message")}
+              <textarea name="message" rows={3} className="bg-transparent border border-foreground/20 px-4 py-3 text-base md:text-sm focus:border-accent focus-visible:outline-accent outline-none focus-visible:outline-2 focus-visible:outline-solid transition-colors resize-none" />
+            </label>
+            <label className="flex items-start gap-2 text-[11px] text-foreground/65 leading-relaxed mt-1">
               <input type="checkbox" name="consent" required className="mt-0.5" />
               {t("consent")}
             </label>
@@ -75,7 +80,7 @@ export function SiteLeadForm({ property, heading }: { property?: LeadFormPropert
               {status === "submitting" ? t("submitting") : (h.submitLabel ?? t("defaultSubmit"))}
             </button>
             {status === "error" && (
-              <p className="text-sm text-red-400 light:text-red-700 text-center">{t("error")}</p>
+              <p role="alert" className="text-sm text-red-400 light:text-red-700 text-center">{t("error")}</p>
             )}
           </form>
         )}

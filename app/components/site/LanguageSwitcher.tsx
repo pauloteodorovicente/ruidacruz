@@ -49,7 +49,7 @@ export function LanguageSwitcher({ overHero }: { overHero?: boolean }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={t("label")}
         aria-expanded={open}
-        className={`flex items-center gap-1.5 hover:scale-105 transition-transform ${overHero ? "drop-shadow-sm" : ""}`}
+        className={`relative flex items-center gap-1.5 before:absolute before:-inset-x-2 before:-inset-y-4 before:content-[''] hover:scale-105 transition-transform ${overHero ? "drop-shadow-sm" : ""}`}
       >
         <img src={`/flags/${current.flag}.svg`} alt="" className="h-[13px] w-[18px] object-cover" />
         <svg width="8" height="8" viewBox="0 0 24 24" fill="none" className="opacity-60">

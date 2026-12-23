@@ -46,7 +46,7 @@ export function PropertyIdentification() {
                 </div>
               ))}
             </dl>
-            <p className="text-[10px] tracking-[0.06em] text-foreground-muted/60 mb-8">{i.reference}</p>
+            <p className="text-[11px] tracking-[0.06em] text-foreground-muted mb-8">{i.reference}</p>
 
             <div className="flex items-center gap-3 mb-6 pb-6 border-t border-border pt-6">
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">

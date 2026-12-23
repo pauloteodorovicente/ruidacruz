@@ -3,6 +3,7 @@
 import { useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useDialog } from "@/lib/use-dialog";
 
 // Lightbox genérico pro molde de imóvel (o da Leça do Balio é fixo por
 // arquivo próprio — este aqui recebe os itens por prop, então serve
@@ -24,6 +25,7 @@ type PropertyLightboxProps = {
 };
 
 export function PropertyLightbox({ items, open, index, onIndexChange, onClose }: PropertyLightboxProps) {
+  const viewerLabel = useTranslations("media")("viewer");
   const lb = useTranslations("property.lightbox");
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -37,7 +39,6 @@ export function PropertyLightbox({ items, open, index, onIndexChange, onClose }:
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     }
@@ -64,11 +65,13 @@ export function PropertyLightbox({ items, open, index, onIndexChange, onClose }:
     strip.scrollBy({ left: direction * pageAmount, behavior: "smooth" });
   }
 
+  const dialogRef = useDialog(open, onClose);
+
   if (!open || items.length === 0) return null;
   const current = items[index];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={viewerLabel} tabIndex={-1} className="fixed inset-0 z-50 bg-black/95 flex flex-col outline-none">
       <button
         onClick={onClose}
         aria-label={lb("close")}
@@ -76,7 +79,7 @@ export function PropertyLightbox({ items, open, index, onIndexChange, onClose }:
       >
         ×
       </button>
-      <span className="absolute top-6 left-6 z-10 text-white/50 text-xs tracking-[0.1em]">
+      <span className="absolute top-6 left-6 z-10 text-white/65 text-xs tracking-[0.1em]">
         {index + 1} / {items.length}
       </span>
 

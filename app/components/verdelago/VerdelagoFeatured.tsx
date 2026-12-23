@@ -44,7 +44,7 @@ export function VerdelagoFeatured({ units }: { units: VerdelagoFeaturedUnit[] })
   return (
     <section className="px-6 py-14 md:px-12 md:py-20">
       <Reveal className="mx-auto max-w-4xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{f.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{f.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-4">{f.title}</h2>
         <p className="text-sm text-foreground-muted mb-10 max-w-xl">{f.description}</p>
 

@@ -7,7 +7,10 @@
     "vender": "Sell",
     "contacto": "Contact",
     "guia": "Guide",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "abrirMenu": "Open menu",
+    "fecharMenu": "Close menu",
+    "saltar": "Skip to content"
   },
   "siteFooter": {
     "whatsapp": "+351 939 081 583",
@@ -31,7 +34,9 @@
     "defaultEyebrow": "Contact",
     "defaultTitle": "This property deserves to be experienced in person",
     "defaultSubtitle": "Request a private viewing. Response within hours.",
-    "defaultSubmit": "Request a Private Viewing"
+    "defaultSubmit": "Request a Private Viewing",
+    "phoneSearch": "Country or dial code…",
+    "phoneNoResults": "No country found"
   },
   "languageSwitcher": {
     "label": "Language"
@@ -478,5 +483,20 @@
     "accept": "Accept",
     "necessary": "Essential only",
     "policy": "Privacy Policy"
+  },
+  "themeToggle": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "media": {
+    "pause": "Pause video",
+    "play": "Play video",
+    "soundOn": "Unmute",
+    "soundOff": "Mute",
+    "viewer": "Photo viewer"
+  },
+  "favorites": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { AsYouType, isPossiblePhoneNumber, type CountryCode as PNCountryCode } from "libphonenumber-js";
 import { getCountryOptions, defaultCountryIso, type CountryOption } from "@/lib/countries";
 
@@ -27,26 +28,28 @@ type PhoneFieldProps = {
 // iguais aos antigos #ce946e / #0a1024); "theme" lê as cores do tema da página.
 const TONES = {
   band: {
+    label: "text-white/75",
     border: "border-white/20",
     borderHover: "hover:border-white/40",
     outline: "focus-visible:outline-band-accent",
     focusBorder: "focus:border-band-accent",
     code: "text-white/70",
-    muted: "text-white/40",
-    placeholder: "placeholder:text-white/40",
+    muted: "text-white/65",
+    placeholder: "placeholder:text-white/60",
     panel: "border-white/20 bg-band-raised",
     itemHover: "hover:bg-white/10",
     itemOn: "text-band-accent",
     itemOff: "text-white/85",
   },
   theme: {
+    label: "text-foreground/75",
     border: "border-foreground/20",
     borderHover: "hover:border-foreground/40",
     outline: "focus-visible:outline-accent",
     focusBorder: "focus:border-accent",
     code: "text-foreground/70",
-    muted: "text-foreground/40",
-    placeholder: "placeholder:text-foreground/40",
+    muted: "text-foreground/65",
+    placeholder: "placeholder:text-foreground/60",
     panel: "border-foreground/20 bg-background-raised",
     itemHover: "hover:bg-foreground/10",
     itemOn: "text-accent",
@@ -56,6 +59,8 @@ const TONES = {
 
 export function PhoneField({ locale, countryAriaLabel, invalidMessage, tone = "band" }: PhoneFieldProps) {
   const tc = TONES[tone];
+  const t = useTranslations("leadForm");
+  const id = useId();
   const countries = useMemo(() => getCountryOptions(locale), [locale]);
   const [selectedIso, setSelectedIso] = useState<PNCountryCode>(defaultCountryIso);
   const selected = countries.find((c) => c.iso === selectedIso) ?? countries[0];
@@ -130,13 +135,17 @@ export function PhoneField({ locale, countryAriaLabel, invalidMessage, tone = "b
   }
 
   return (
+    <div className="flex flex-col gap-1.5">
+    <label htmlFor={id} className={`text-xs ${tc.label}`}>
+      {t("phone")}
+    </label>
     <div className="flex gap-2">
       <div ref={rootRef} className="relative shrink-0">
         <button
           type="button"
           aria-label={countryAriaLabel}
           onClick={() => setOpen((o) => !o)}
-          className={`flex h-full items-center gap-1.5 bg-transparent border ${tc.border} pl-3 pr-2.5 py-3 text-sm ${tc.borderHover} focus-visible:outline-2 ${tc.outline} outline-none transition-colors`}
+          className={`flex h-full items-center gap-1.5 bg-transparent border ${tc.border} pl-3 pr-2.5 py-3 text-sm ${tc.borderHover} focus-visible:outline-2 focus-visible:outline-solid ${tc.outline} outline-none transition-colors`}
         >
           <img src={selected.flagSrc} alt="" className="h-3.5 w-5 shrink-0 object-cover" />
           <span className={tc.code}>{selected.code}</span>
@@ -151,12 +160,13 @@ export function PhoneField({ locale, countryAriaLabel, invalidMessage, tone = "b
               ref={searchRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="País ou DDI…"
+              aria-label={t("phoneSearch")}
+              placeholder={t("phoneSearch")}
               className={`w-full bg-transparent border-b ${tc.border} px-3 py-2.5 text-sm ${tc.placeholder} outline-none`}
             />
             <ul className="max-h-64 overflow-y-auto py-1">
               {filtered.length === 0 && (
-                <li className={`px-3 py-2.5 text-sm ${tc.muted}`}>Nenhum país encontrado</li>
+                <li className={`px-3 py-2.5 text-sm ${tc.muted}`}>{t("phoneNoResults")}</li>
               )}
               {filtered.map((c) => (
                 <li key={c.iso}>
@@ -179,7 +189,9 @@ export function PhoneField({ locale, countryAriaLabel, invalidMessage, tone = "b
       </div>
 
       <input
+        id={id}
         ref={phoneRef}
+        autoComplete="tel-national"
         name="phone"
         type="tel"
         inputMode="numeric"
@@ -187,10 +199,11 @@ export function PhoneField({ locale, countryAriaLabel, invalidMessage, tone = "b
         value={phoneDisplay}
         onChange={handlePhoneChange}
         placeholder={selected.placeholder}
-        className={`min-w-0 flex-1 bg-transparent border ${tc.border} px-4 py-3 text-sm ${tc.placeholder} ${tc.focusBorder} outline-none transition-colors`}
+        className={`min-w-0 flex-1 bg-transparent border ${tc.border} px-4 py-3 text-base md:text-sm ${tc.placeholder} ${tc.focusBorder} focus-visible:outline-2 focus-visible:outline-solid ${tc.outline} outline-none transition-colors`}
       />
       <input type="hidden" name="countryCode" value={selected.code} />
       <input type="hidden" name="countryIso" value={selected.iso} />
+    </div>
     </div>
   );
 }

@@ -42,10 +42,10 @@ function SortButton({
   return (
     <button
       onClick={onClick}
-      className={`inline-flex items-center gap-1 hover:text-foreground transition-colors ${align === "right" ? "flex-row-reverse" : ""}`}
+      className={`inline-flex items-center gap-1 py-2 -my-2 hover:text-foreground transition-colors ${align === "right" ? "flex-row-reverse" : ""}`}
     >
       {label}
-      <span className={`text-[9px] transition-opacity ${active ? "opacity-100 text-accent" : "opacity-30"}`}>
+      <span className={`text-[11px] transition-opacity ${active ? "opacity-100 text-accent" : "opacity-30"}`}>
         {active && dir === "desc" ? "↓" : "↑"}
       </span>
     </button>
@@ -104,7 +104,7 @@ export function VerdelagoUnidades({
   return (
     <section id="unidades" className="scroll-mt-4 bg-background-raised px-6 py-14 md:px-12 md:py-20 border-y border-border">
       <Reveal className="mx-auto max-w-4xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{u.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{u.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-4">{u.title}</h2>
         <p className="text-sm text-foreground-muted mb-4 max-w-xl">{u.description}</p>
 
@@ -180,7 +180,7 @@ export function VerdelagoUnidades({
                               {unit.valor !== null && (
                                 <span className="text-foreground-muted line-through opacity-60">{formatPrice(unit.valor)}</span>
                               )}
-                              <span className="text-[10px] tracking-[0.12em] uppercase border border-border px-2 py-0.5 text-foreground-muted">
+                              <span className="text-[11px] tracking-[0.12em] uppercase border border-border px-2 py-0.5 text-foreground-muted">
                                 {u.vendido}
                               </span>
                             </span>

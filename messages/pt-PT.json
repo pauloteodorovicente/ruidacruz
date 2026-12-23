@@ -7,7 +7,10 @@
     "vender": "Vender",
     "contacto": "Contacto",
     "guia": "Guia",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "abrirMenu": "Abrir menu",
+    "fecharMenu": "Fechar menu",
+    "saltar": "Saltar para o conteúdo"
   },
   "siteFooter": {
     "whatsapp": "+351 939 081 583",
@@ -31,7 +34,9 @@
     "defaultEyebrow": "Contacto",
     "defaultTitle": "Esta propriedade merece ser experienciada em pessoa",
     "defaultSubtitle": "Solicite uma visita privada. Resposta em poucas horas.",
-    "defaultSubmit": "Solicitar Visita Privada"
+    "defaultSubmit": "Solicitar Visita Privada",
+    "phoneSearch": "País ou indicativo…",
+    "phoneNoResults": "Nenhum país encontrado"
   },
   "languageSwitcher": {
     "label": "Idioma"
@@ -478,5 +483,20 @@
     "accept": "Aceitar",
     "necessary": "Só o necessário",
     "policy": "Política de Privacidade"
+  },
+  "themeToggle": {
+    "toLight": "Mudar para tema claro",
+    "toDark": "Mudar para tema escuro"
+  },
+  "media": {
+    "pause": "Pausar vídeo",
+    "play": "Reproduzir vídeo",
+    "soundOn": "Ativar som",
+    "soundOff": "Silenciar",
+    "viewer": "Visualizador de fotos"
+  },
+  "favorites": {
+    "add": "Adicionar aos favoritos",
+    "remove": "Remover dos favoritos"
   }
 }

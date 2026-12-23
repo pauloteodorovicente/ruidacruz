@@ -16,7 +16,7 @@ export function VerdelagoFase6Teaser() {
     <section className="bg-background-raised border-y border-border border-t-2 border-t-accent px-6 py-8 md:px-12 md:py-10">
       <Reveal className="mx-auto max-w-6xl flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{f.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{f.eyebrow}</p>
           <h2 className="font-display text-2xl md:text-3xl leading-tight mb-2">{f.title}</h2>
           <p className="font-body text-foreground-muted leading-relaxed">{f.teaserText}</p>
         </div>

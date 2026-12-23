@@ -24,7 +24,7 @@ export function OneGreenwayTypologies({ groups }: { groups: OneGreenwayTypologyG
   return (
     <section className="px-6 py-14 md:px-12 md:py-20">
       <Reveal className="mx-auto max-w-3xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{ty.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{ty.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-4">{ty.title}</h2>
         <p className="text-sm text-foreground-muted mb-8">{ty.intro}</p>
 
@@ -47,7 +47,7 @@ export function OneGreenwayTypologies({ groups }: { groups: OneGreenwayTypologyG
             );
           })}
         </div>
-        <p className="text-xs text-foreground-muted/70 mt-4">{ty.note}</p>
+        <p className="text-xs text-foreground-muted mt-4">{ty.note}</p>
       </Reveal>
     </section>
   );

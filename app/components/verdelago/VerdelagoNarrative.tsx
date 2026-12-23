@@ -9,8 +9,8 @@ export function VerdelagoNarrative() {
 
   return (
     <section className="bg-background px-6 py-14 md:px-12 md:py-20">
-      <Reveal className="mx-auto max-w-3xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-6">{n.eyebrow}</p>
+      <Reveal className="mx-auto max-w-2xl block">
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-6">{n.eyebrow}</p>
         <div className="flex flex-col gap-6">
           {n.paragraphs.map((p, idx) => (
             <p key={idx} className="font-body text-base md:text-lg leading-relaxed text-foreground-muted">

@@ -46,8 +46,8 @@ function PostCard({ post, handle, avatar, openPost, videoLabel }: { post: Instag
         <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-white/20">
           <Image src={avatar} alt="" fill sizes="24px" className="object-cover" />
         </span>
-        <span className="truncate text-[10px] font-medium text-white/90">{handle.replace("@", "")}</span>
-        <span className="ml-auto text-[13px] leading-none tracking-widest text-white/50">···</span>
+        <span className="truncate text-[11px] font-medium text-white/90">{handle.replace("@", "")}</span>
+        <span className="ml-auto text-[13px] leading-none tracking-widest text-white/65">···</span>
       </div>
       <a
         href={post.post_url}
@@ -82,7 +82,7 @@ function PostCard({ post, handle, avatar, openPost, videoLabel }: { post: Instag
         </svg>
       </div>
       {post.caption && (
-        <p className="px-3 pt-1.5 text-[10px] leading-snug text-white/75">
+        <p className="px-3 pt-1.5 text-[11px] leading-snug text-white/75">
           <span className="font-medium text-white/95">{handle.replace("@", "")}</span> {post.caption}
         </p>
       )}
@@ -171,7 +171,7 @@ export function InstagramPhoneTour({
         <div className={`flex items-center px-6 py-16 md:px-12 ${reduced ? "md:py-24" : "md:sticky md:top-0 md:h-svh md:overflow-hidden md:py-0 md:pt-16"}`}>
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1.05fr_1fr] md:gap-16">
             <div>
-              <p className="mb-3 text-xs uppercase tracking-[0.25em] text-accent tiny:mb-2">{copy.eyebrow}</p>
+              <p className="eyebrow mb-3 text-xs uppercase tracking-[0.25em] text-accent tiny:mb-2">{copy.eyebrow}</p>
               <h2 id="instagram-title" className="mb-4 font-display text-4xl leading-[1.08] md:text-5xl short:mb-3 short:text-4xl tiny:text-3xl">
                 <TitleWithAccent title={copy.title} accent={copy.titleAccent} />
               </h2>
@@ -224,7 +224,7 @@ export function InstagramPhoneTour({
                   <div className="relative aspect-[560/1214] overflow-hidden rounded-[1.9rem] bg-[#0a0d13]">
                     {/* ilha e barra de status */}
                     <span aria-hidden className="absolute left-1/2 top-2 z-20 h-[18px] w-[60px] -translate-x-1/2 rounded-full bg-black" />
-                    <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-9 items-end justify-between bg-[#0a0d13] px-6 pb-1 text-[9px] font-medium text-white/80">
+                    <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-9 items-end justify-between bg-[#0a0d13] px-6 pb-1 text-[11px] font-medium text-white/80">
                       <span>9:41</span>
                       <span className="tracking-widest">●●●</span>
                     </div>

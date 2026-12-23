@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useFavorites } from "@/lib/use-favorites";
 
 // Coração sobreposto a uma foto (capa do card ou hero do imóvel) — por isso
@@ -13,6 +14,7 @@ const FAVORITE_FILL = "#c0394f";
 export function FavoriteButton({ propertyId, className = "" }: { propertyId: string; className?: string }) {
   const { favorites, toggleFavorite } = useFavorites();
   const isFavorite = favorites.includes(propertyId);
+  const t = useTranslations("favorites");
 
   function handleClick(e: React.MouseEvent) {
     e.preventDefault();
@@ -24,9 +26,9 @@ export function FavoriteButton({ propertyId, className = "" }: { propertyId: str
     <button
       type="button"
       onClick={handleClick}
-      aria-label={isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+      aria-label={isFavorite ? t("remove") : t("add")}
       aria-pressed={isFavorite}
-      className={`text-white transition-colors hover:text-accent-strong ${className}`}
+      className={`text-white transition-colors before:absolute before:-inset-3 before:content-[''] hover:text-accent-strong ${className}`}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" strokeWidth="1.6" className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
         <path

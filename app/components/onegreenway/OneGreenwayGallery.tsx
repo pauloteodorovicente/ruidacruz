@@ -5,17 +5,20 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useOneGreenwayLanguage } from "@/lib/onegreenway-language-context";
 import { Reveal } from "../Reveal";
+import { useDialog } from "@/lib/use-dialog";
 
 export function OneGreenwayGallery({ photos }: { photos: string[] }) {
   const { t } = useOneGreenwayLanguage();
   const tLightbox = useTranslations("property.lightbox");
   const g = t.gallery;
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const dialogRef = useDialog(openIndex !== null, () => setOpenIndex(null));
+  const viewerLabel = useTranslations("media")("viewer");
 
   return (
     <section className="bg-background-raised px-6 py-14 md:px-12 md:py-20 border-y border-border">
       <Reveal className="mx-auto max-w-6xl block">
-        <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{g.eyebrow}</p>
+        <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{g.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-4xl mb-10">{g.title}</h2>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -40,6 +43,11 @@ export function OneGreenwayGallery({ photos }: { photos: string[] }) {
 
       {openIndex !== null && (
         <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={viewerLabel}
+          tabIndex={-1}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 px-4"
           onClick={() => setOpenIndex(null)}
         >

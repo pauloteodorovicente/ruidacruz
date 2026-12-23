@@ -43,7 +43,7 @@ export default async function PropertyHeroAdminPage({
         <HeroEditor
           initial={hero}
           galleryPhotos={galleryPhotos}
-          onSave={(mediaType, layout, items) => savePropertyHero(property.id, property.reference, mediaType, layout, items)}
+          onSave={savePropertyHero.bind(null, property.id, property.reference)}
         />
       </div>
     </main>

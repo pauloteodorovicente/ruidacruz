@@ -47,7 +47,7 @@ export default async function BrasilDevelopmentsPage({ params }: { params: Promi
       <SiteHeader />
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-6 pt-32 pb-8 md:px-12 md:pt-40">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{ui.eyebrow}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-3">{ui.eyebrow}</p>
           <h1 className="font-display text-3xl md:text-4xl mb-3">{ui.title}</h1>
           <p className="max-w-2xl text-sm text-foreground-muted">{ui.subtitle}</p>
         </div>
@@ -74,7 +74,7 @@ export default async function BrasilDevelopmentsPage({ params }: { params: Promi
                     <p className="text-xs tracking-[0.15em] uppercase text-foreground-muted">
                       {[d.neighborhood, d.city].filter(Boolean).join(" · ")}
                     </p>
-                    <span className="shrink-0 text-[10px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
+                    <span className="shrink-0 text-[11px] tracking-[0.1em] uppercase px-2 py-0.5 border border-accent/40 text-accent">
                       Brasil
                     </span>
                   </div>

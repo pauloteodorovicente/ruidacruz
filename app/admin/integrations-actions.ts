@@ -20,6 +20,7 @@ import type {
   SchedulingSettings,
   HomeCollectionSettings,
   SellerCtaSettings,
+  EyebrowSettings,
   GrainSettings,
 } from "@/lib/settings";
 
@@ -133,6 +134,15 @@ export async function saveVerdelagoPhaseNotes(
     ok: true,
     rows: Object.entries(clean).map(([phase, texts]) => ({ phase, text: texts["pt-PT"] })),
   };
+}
+
+export async function saveEyebrowSettings(settings: EyebrowSettings) {
+  if (!(await isAdminAuthenticated())) redirect("/admin/login");
+
+  await upsertSetting("eyebrows", { show: settings.show === true });
+
+  revalidatePath("/admin/integracoes");
+  revalidatePath("/", "layout");
 }
 
 export async function saveSellerCtaSettings(settings: SellerCtaSettings) {

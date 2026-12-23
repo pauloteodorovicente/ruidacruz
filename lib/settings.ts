@@ -39,6 +39,11 @@ export type SellerCtaSettings = {
   enabled: boolean;
 };
 
+// Rótulos pequenos acima dos títulos das secções (auditoria de 23/12): escondidos por padrão.
+export type EyebrowSettings = {
+  show: boolean;
+};
+
 export type GrainSettings = {
   // Opacidade real do CSS (0 a 0.2) — 0.035 era o valor fixo original, que o
   // Paulo achou baixo demais pra notar diferença nenhuma (achado 24/08).
@@ -56,6 +61,7 @@ const DEFAULT_HOME_COLLECTION: HomeCollectionSettings = { layout: "grid" };
 // Ligado por padrão — pedido do Rui via WhatsApp (13/08), aparece assim que
 // a branch for aprovada, sem precisar de um passo extra no admin pra ativar.
 const DEFAULT_SELLER_CTA: SellerCtaSettings = { enabled: true };
+const DEFAULT_EYEBROWS: EyebrowSettings = { show: false };
 const DEFAULT_GRAIN: GrainSettings = { opacity: 0.035 };
 
 // Leitura pública genérica — fetch() puro (sem cookies()) de propósito, pra
@@ -90,6 +96,10 @@ export async function getSchedulingSettings(): Promise<SchedulingSettings> {
 
 export async function getHomeCollectionSettings(): Promise<HomeCollectionSettings> {
   return getPublicSetting("home_collection", DEFAULT_HOME_COLLECTION);
+}
+
+export async function getEyebrowSettings(): Promise<EyebrowSettings> {
+  return getPublicSetting("eyebrows", DEFAULT_EYEBROWS);
 }
 
 export async function getSellerCtaSettings(): Promise<SellerCtaSettings> {

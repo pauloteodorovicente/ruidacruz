@@ -25,7 +25,7 @@ export function AboutRui() {
           </div>
         </Reveal>
         <Reveal className="block">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">{a("eyebrow")}</p>
+          <p className="eyebrow text-xs tracking-[0.25em] uppercase text-accent mb-2">{a("eyebrow")}</p>
           <h2 className="font-display text-2xl md:text-3xl mb-4">{a("title")}</h2>
           <p className="text-foreground-muted leading-relaxed max-w-lg">{a("text")}</p>
           <Link

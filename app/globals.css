@@ -102,11 +102,26 @@ h1, h2, h3, .font-display {
   font-family: var(--c-font-display), Georgia, serif;
 }
 
+/* Rótulos acima dos títulos: liga/desliga em Admin → Integrações. */
+body[data-eyebrows="off"] .eyebrow {
+  display: none;
+}
+
+/* Quebras de linha: títulos equilibrados e sem palavra sozinha no fim do parágrafo. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Sem deslocamentos; as transições de cor e opacidade continuam, para o estado não mudar aos saltos. */
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 150ms !important;
     scroll-behavior: auto !important;
   }
 }

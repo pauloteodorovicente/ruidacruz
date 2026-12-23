@@ -7,7 +7,10 @@
     "contacto": "Kontakt",
     "guia": "Leitfaden",
     "faq": "FAQ",
-    "vender": "Verkaufen"
+    "vender": "Verkaufen",
+    "abrirMenu": "Menü öffnen",
+    "fecharMenu": "Menü schließen",
+    "saltar": "Zum Inhalt springen"
   },
   "siteFooter": {
     "whatsapp": "+351 939 081 583",
@@ -31,7 +34,9 @@
     "defaultEyebrow": "Kontakt",
     "defaultTitle": "Diese Immobilie sollte man unbedingt persönlich erleben",
     "defaultSubtitle": "Vereinbaren Sie einen privaten Besichtigungstermin. Sie erhalten innerhalb weniger Stunden eine Antwort.",
-    "defaultSubmit": "Eine private Besichtigung anfragen"
+    "defaultSubmit": "Eine private Besichtigung anfragen",
+    "phoneSearch": "Land oder Vorwahl…",
+    "phoneNoResults": "Kein Land gefunden"
   },
   "languageSwitcher": {
     "label": "Sprache"
@@ -478,5 +483,20 @@
     "accept": "Akzeptieren",
     "necessary": "Nur notwendige",
     "policy": "Datenschutzerklärung"
+  },
+  "themeToggle": {
+    "toLight": "Zum hellen Design wechseln",
+    "toDark": "Zum dunklen Design wechseln"
+  },
+  "media": {
+    "pause": "Video anhalten",
+    "play": "Video abspielen",
+    "soundOn": "Ton einschalten",
+    "soundOff": "Stummschalten",
+    "viewer": "Fotobetrachter"
+  },
+  "favorites": {
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen"
   }
 }

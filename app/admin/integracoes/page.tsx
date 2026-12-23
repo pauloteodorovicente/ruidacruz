@@ -6,6 +6,7 @@ import {
   getSchedulingSettings,
   getHomeCollectionSettings,
   getSellerCtaSettings,
+  getEyebrowSettings,
   getGrainSettings,
   getCardCarouselSettingsForAdmin,
   getTypeColorThemesForAdmin,
@@ -16,6 +17,7 @@ import { GhlForm } from "./GhlForm";
 import { SchedulingForm } from "./SchedulingForm";
 import { HomeCollectionForm } from "./HomeCollectionForm";
 import { SellerCtaForm } from "./SellerCtaForm";
+import { EyebrowsForm } from "./EyebrowsForm";
 import { GrainForm } from "./GrainForm";
 import { CardCarouselForm } from "./CardCarouselForm";
 import { TypeColorThemesForm } from "./TypeColorThemesForm";
@@ -67,6 +69,7 @@ export default async function IntegracoesPage() {
           />
           <SellerCtaForm initial={sellerCta} />
           <GrainForm initial={grain} />
+          <EyebrowsForm initial={await getEyebrowSettings()} />
         </div>
       </div>
     </main>

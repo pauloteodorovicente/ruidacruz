@@ -24,27 +24,27 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
   const brasilLabel = (BRASIL_UI[locale as AppLocale] ?? BRASIL_UI["pt-PT"]).navLabel;
 
   return (
-    <footer className="bg-background text-foreground/50 light:bg-background-raised light:border-t light:border-border px-6 py-8 md:px-12 text-center text-xs leading-relaxed">
+    <footer className="bg-background text-foreground/65 light:bg-background-raised light:border-t light:border-border px-6 py-8 md:px-12 text-center text-xs leading-relaxed">
       <Image src="/images/rui/assinatura.png" alt="" width={63} height={72} className="mx-auto mb-5 h-14 w-auto opacity-90" />
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-[11px] tracking-[0.1em] uppercase">
-        <Link href="/sobre" className="hover:text-foreground/80 transition-colors">
+        <Link href="/sobre" className="py-1 hover:text-foreground/80 transition-colors">
           {nav("sobre")}
         </Link>
         {sellerCtaEnabled && (
-          <Link href="/vender" className="text-accent hover:text-accent-strong transition-colors">
+          <Link href="/vender" className="py-1 text-accent hover:text-accent-strong transition-colors">
             {nav("vender")}
           </Link>
         )}
-        <Link href="/contacto" className="hover:text-foreground/80 transition-colors">
+        <Link href="/contacto" className="py-1 hover:text-foreground/80 transition-colors">
           {nav("contacto")}
         </Link>
-        <Link href="/guia-comprador-estrangeiro" className="hover:text-foreground/80 transition-colors">
+        <Link href="/guia-comprador-estrangeiro" className="py-1 hover:text-foreground/80 transition-colors">
           {nav("guia")}
         </Link>
-        <Link href="/faq" className="hover:text-foreground/80 transition-colors">
+        <Link href="/faq" className="py-1 hover:text-foreground/80 transition-colors">
           {nav("faq")}
         </Link>
-        <Link href="/empreendimentos-brasil" className="hover:text-foreground/80 transition-colors">
+        <Link href="/empreendimentos-brasil" className="py-1 hover:text-foreground/80 transition-colors">
           {brasilLabel}
         </Link>
       </div>
@@ -53,7 +53,7 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram"
-        className="inline-flex mb-4 text-foreground/50 hover:text-foreground/80 transition-colors"
+        className="mb-2 inline-flex p-2 text-foreground/65 hover:text-foreground/80 transition-colors"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
           <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -67,16 +67,16 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
       <p className="mt-1">
         {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.addressLocality}
       </p>
-      <p className="mt-3 text-[10px] tracking-wide text-foreground/35">
-        <Link href="/termos-e-condicoes" className="hover:text-foreground/60 transition-colors">
+      <p className="mt-3 text-[11px] tracking-wide text-foreground/65">
+        <Link href="/termos-e-condicoes" className="inline-block py-1.5 hover:text-foreground transition-colors">
           {legal("terms")}
         </Link>
         {" · "}
-        <Link href="/politica-de-privacidade" className="hover:text-foreground/60 transition-colors">
+        <Link href="/politica-de-privacidade" className="inline-block py-1.5 hover:text-foreground transition-colors">
           {legal("privacy")}
         </Link>
         {" · "}
-        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))} className="hover:text-foreground/60 transition-colors">
+        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))} className="inline-block py-1.5 hover:text-foreground transition-colors">
           {legal("cookies")}
         </button>
       </p>

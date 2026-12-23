@@ -6,13 +6,21 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ hostname: "i.ytimg.com" }, { hostname: "lpxgfeomokqnsetttwri.supabase.co" }],
-    // Gallery/Lightbox usam quality=90; Next 16 exige declarar quality fora
-    // do default [75] explicitamente ou ele avisa (e futuramente bloqueia).
+    // 10/12: a cota do otimizador da Vercel esgotou (/_next/image devolvia 402). Desde então as fotos
+    // são redimensionadas pela rota própria /api/img (lib/image-loader.ts), sem essa cota.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    // Larguras possíveis (têm de bater com IMAGE_WIDTHS): poucas, para o cache da CDN render mais.
+    deviceSizes: [480, 750, 1080, 1440, 1920, 2560],
+    imageSizes: [96, 256, 384],
+    // Gallery/Lightbox usam quality=90; Next 16 exige declarar quality fora do default.
     qualities: [75, 90],
-    // 10/12: a cota de otimização de imagens do plano gratuito da Vercel esgotou e /_next/image passou a
-    // responder 402 (fotos quebradas no site todo). As imagens vão direto do ficheiro, sem otimizador.
-    unoptimized: true,
   },
+  // O limite por defeito de um envio no admin é 1 MB e uma foto reduzida pode passar disso. A Vercel
+  // aceita até 4,5 MB por pedido.
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  // A rota /api/img lê as fotos de public/images do disco.
+  outputFileTracingIncludes: { "/api/img": ["./public/images/**/*"] },
   // Os PDFs do Verdelago (brochuras e Documentos Comerciais da Fase 6) continuam abrindo nas MESMAS
   // URLs de sempre (/docs/verdelago/<arquivo>.pdf, já enviadas por e-mail), mas passam por
   // app/api/docs/verdelago/[file]/route.ts, que conta o download e devolve o arquivo igual. O
