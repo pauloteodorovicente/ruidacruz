@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getGhlSettings } from "@/lib/settings";
 import { sanitizeAttribution, type Attribution } from "@/lib/analytics-shared";
+import { enviarRespostaAutomatica, parecePublicidade } from "@/lib/lead-auto-reply";
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
 const GHL_VERSION = "2021-07-28";
@@ -70,6 +71,15 @@ async function fetchWithRetry(url: string, options: RequestInit, retries = 1): P
   }
 }
 
+// Trava de segurança para o número do Rui: numa rajada de pedidos, deixa de responder sozinho.
+async function dentroDoLimite(): Promise<boolean> {
+  const { count } = await createAdminClient()
+    .from("leads")
+    .select("id", { count: "exact", head: true })
+    .gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+  return (count ?? 0) <= 10;
+}
+
 export async function POST(req: Request) {
   const ghl = await getGhlSettings();
 
@@ -91,6 +101,7 @@ export async function POST(req: Request) {
   const propertyTitle = typeof body?.propertyTitle === "string" ? body.propertyTitle.trim() : "";
   const zone = typeof body?.zone === "string" ? body.zone.trim() : "";
   const attribution = sanitizeAttribution(body?.attribution);
+  const honeypot = typeof body?.referencia_interna === "string" ? body.referencia_interna.trim() : "";
 
   if (!name || !phone) {
     return NextResponse.json({ error: "name and phone are required" }, { status: 400 });
@@ -201,6 +212,12 @@ export async function POST(req: Request) {
     }
 
     await recordLead({ name, phone, message, propertyReference, attribution, ghlContactId: contactId, status: "success" });
+
+    // Resposta imediata ao lead pelo WhatsApp do Rui. Publicidade de robô fica registada como os outros,
+    // só não recebe mensagem (o aviso no grupo diz que parece spam).
+    if (contactId && !parecePublicidade({ name, phone, message: typedMessage, honeypot }) && (await dentroDoLimite())) {
+      await enviarRespostaAutomatica({ token, locationId, contactId, name, tag });
+    }
     return NextResponse.json({ ok: true, contactId });
   } catch (err) {
     console.error("GHL request error", {

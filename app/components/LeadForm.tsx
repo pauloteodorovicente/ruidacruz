@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/lib/language-context";
 import { useLeadForm, type LeadFormProperty } from "@/lib/use-lead-form";
+import { Honeypot } from "@/app/components/Honeypot";
 import { PhoneField } from "./PhoneField";
 import { Reveal } from "./Reveal";
 
@@ -34,6 +35,7 @@ export function LeadForm({ property, heading }: { property?: LeadFormProperty; h
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
+            <Honeypot />
             <input
               name="name"
               required

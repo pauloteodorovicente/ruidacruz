@@ -66,6 +66,7 @@ export function useLeadForm(property?: LeadFormProperty) {
       phone,
       ...(email && { email }),
       message: String(formData.get("message") ?? ""),
+      referencia_interna: String(formData.get("referencia_interna") ?? ""),
       // Origem da visita (utm da primeira página da sessão, ou domínio de referência): vai junto do lead.
       attribution: getAttribution(),
       ...(property && {

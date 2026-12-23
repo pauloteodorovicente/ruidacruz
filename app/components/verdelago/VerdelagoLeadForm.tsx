@@ -2,6 +2,7 @@
 
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 import { useLeadForm, type LeadFormProperty } from "@/lib/use-lead-form";
+import { Honeypot } from "@/app/components/Honeypot";
 import { PhoneField } from "../PhoneField";
 import { Reveal } from "../Reveal";
 
@@ -40,6 +41,7 @@ export function VerdelagoLeadForm({ property = VERDELAGO_PROPERTY }: { property?
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
+            <Honeypot />
             <input
               name="name"
               required

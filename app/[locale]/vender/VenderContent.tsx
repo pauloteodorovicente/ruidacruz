@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useLeadForm } from "@/lib/use-lead-form";
+import { Honeypot } from "@/app/components/Honeypot";
 import { PhoneField } from "@/app/components/PhoneField";
 
 const PROPERTY = { reference: "vender-imovel", title: "Quero Vender o Meu Imóvel", zone: null };
@@ -127,6 +128,7 @@ export function VenderContent() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
+                <Honeypot />
                 <input ref={firstField} name="name" required placeholder={t("name")} className={inputClass} />
                 <input name="email" type="email" required placeholder={v("form.email")} className={inputClass} />
                 <PhoneField

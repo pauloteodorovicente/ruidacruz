@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useOneGreenwayLanguage } from "@/lib/onegreenway-language-context";
 import { useLeadForm } from "@/lib/use-lead-form";
+import { Honeypot } from "@/app/components/Honeypot";
 import { PhoneField } from "../PhoneField";
 import { Reveal } from "../Reveal";
 
@@ -34,6 +35,7 @@ export function OneGreenwayLeadForm() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
+            <Honeypot />
             <input
               name="name"
               required
