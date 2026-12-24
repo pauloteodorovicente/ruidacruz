@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { LegalLinks } from "@/app/components/site/LegalLinks";
 import { usePortimaoLanguage } from "@/lib/portimao-language-context";
 
 // Handle igual ao usado no SiteFooter — ver app/components/site/SiteFooter.tsx
@@ -50,6 +51,7 @@ export function PortimaoFooter({ sellerCtaEnabled = false }: { sellerCtaEnabled?
       <p>{tFooter("rights")}</p>
       <p className="mt-1">{tFooter("ami")}</p>
       <p className="mt-1">+351 939 081 583</p>
+      <LegalLinks hoverClass="hover:text-white" />
     </footer>
   );
 }
