@@ -244,6 +244,22 @@ body::before {
   background: color-mix(in srgb, var(--na) 16%, var(--c-bg));
   box-shadow: 0 0 18px -2px color-mix(in srgb, var(--na) 55%, transparent);
 }
+/* Setas do carrossel da Home: a cor vem do admin, uma por tema. */
+.home-arrow {
+  --na: var(--na-dark, var(--c-accent));
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  transform: translateY(-50%);
+  box-shadow: 0 0 18px -4px color-mix(in srgb, var(--na) 65%, transparent);
+}
+html[data-theme="light"] .home-arrow { --na: var(--na-light, var(--c-accent)); }
+.home-arrow.nav-arrow { position: absolute; opacity: 0.85; }
+.home-arrow.nav-arrow:hover,
+.home-arrow.nav-arrow:focus-visible { opacity: 1; }
+.home-arrow-prev { left: 0.5rem; }
+.home-arrow-next { right: 0.5rem; }
+
 .nav-arrow-label {
   display: none;
   position: absolute;
