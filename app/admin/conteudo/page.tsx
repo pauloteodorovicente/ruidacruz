@@ -4,6 +4,7 @@ import { getContentOverridesForAdmin } from "@/lib/settings";
 import { CONTENT_SOURCES, editableEntries, type ContentSourceId } from "@/lib/content-overrides";
 import { isContentLocale, loadDefaultContent, type ContentLocale } from "@/lib/content-defaults";
 import { ContentEditor } from "./ContentEditor";
+import { Select } from "@/app/components/Select";
 
 const LOCALE_LABELS: Record<ContentLocale, string> = {
   "pt-PT": "Português (Portugal)",
@@ -15,7 +16,8 @@ const LOCALE_LABELS: Record<ContentLocale, string> = {
   de: "Alemão",
 };
 
-const selectClass = "bg-background-raised border border-border px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none";
+const dropdownClass =
+  "min-w-56 flex items-center justify-between gap-3 bg-background-raised border border-border px-3 py-2 text-sm text-foreground normal-case tracking-normal focus:border-accent focus:outline-none";
 
 // Admin → Textos das páginas: todo texto das landings e do site, no idioma escolhido, editável sem mexer em
 // código. O texto original (em código) é o padrão e continua valendo para tudo o que não for editado; "Voltar ao
@@ -49,26 +51,24 @@ export default async function ContentPage({
         </div>
 
         <form method="get" className="flex flex-wrap items-end gap-3 border border-border p-4">
-          <label className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
+          <div className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
             Página
-            <select name="fonte" defaultValue={source} className={selectClass}>
-              {CONTENT_SOURCES.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
+            <Select
+              name="fonte"
+              defaultValue={source}
+              className={dropdownClass}
+              options={CONTENT_SOURCES.map((s) => ({ value: s.id, label: s.label }))}
+            />
+          </div>
+          <div className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
             Idioma
-            <select name="idioma" defaultValue={locale} className={selectClass}>
-              {(Object.keys(LOCALE_LABELS) as ContentLocale[]).map((l) => (
-                <option key={l} value={l}>
-                  {LOCALE_LABELS[l]}
-                </option>
-              ))}
-            </select>
-          </label>
+            <Select
+              name="idioma"
+              defaultValue={locale}
+              className={dropdownClass}
+              options={Object.entries(LOCALE_LABELS).map(([value, label]) => ({ value, label }))}
+            />
+          </div>
           <button
             type="submit"
             className="px-5 py-2.5 bg-accent text-background font-body text-sm tracking-[0.05em] uppercase transition-all hover:bg-accent-strong"
