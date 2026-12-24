@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { Link } from "@/i18n/navigation";
 import { useLanguage } from "@/lib/language-context";
 import { Reveal } from "./Reveal";
@@ -8,6 +9,7 @@ import { Reveal } from "./Reveal";
 // fromPrice = menor preço entre as frações disponíveis do Verdelago (calculado no
 // servidor pela página que usa o card); sem valor, o card não mostra preço.
 export function Related({ fromPrice }: { fromPrice?: number | null }) {
+  const relatedImage = usePageImage("leca.relacionado");
   const { t } = useLanguage();
   const r = t.related;
 
@@ -23,7 +25,7 @@ export function Related({ fromPrice }: { fromPrice?: number | null }) {
         >
           <div className="relative aspect-[4/3] sm:w-64 shrink-0 overflow-hidden">
             <Image
-              src="/images/verdelago/01-hero-humanizada.jpg"
+              src={relatedImage}
               alt="Verdelago Resort"
               fill
               sizes="256px"
