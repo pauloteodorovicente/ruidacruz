@@ -186,7 +186,11 @@ function CarouselCollection({
   coverIntervalMs,
   fromPrices,
   extraCards,
+  arrows,
+  arrowColor,
 }: {
+  arrows: boolean;
+  arrowColor?: string;
   properties: Property[];
   locale: string;
   c: (key: string) => string;
@@ -204,6 +208,24 @@ function CarouselCollection({
   const [paused, setPaused] = useState(false);
   const dragState = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null);
 
+  // Enquanto uma seta está a deslizar a faixa, o autoplay espera (senão cortava o movimento).
+  const holdUntil = useRef(0);
+  const theme = findColorTheme(arrowColor);
+
+  function step(direction: -1 | 1) {
+    const track = trackRef.current;
+    const card = track?.firstElementChild as HTMLElement | null;
+    if (!track || !card) return;
+    const width = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || "0");
+    const setWidth = track.scrollWidth / 2;
+    holdUntil.current = Date.now() + 900;
+    // A lista está duplicada: antes de passar da ponta salta uma volta inteira, sem se notar.
+    if (direction < 0 && track.scrollLeft < width) track.scrollLeft += setWidth;
+    if (direction > 0 && track.scrollLeft + width >= setWidth) track.scrollLeft -= setWidth;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * width, behavior: reduced ? "auto" : "smooth" });
+  }
+
   useEffect(() => {
     if (paused) return;
     const track = trackRef.current;
@@ -216,6 +238,7 @@ function CarouselCollection({
     // de aba, o que fazia o carrossel parecer "parado" mesmo funcionando).
     const stepPx = AUTOPLAY_PX_PER_SEC * (AUTOPLAY_TICK_MS / 1000);
     const id = window.setInterval(() => {
+      if (Date.now() < holdUntil.current) return;
       const setWidth = track.scrollWidth / 2;
       if (setWidth <= 0) return;
       let next = track.scrollLeft + stepPx;
@@ -270,7 +293,27 @@ function CarouselCollection({
     if (dragState.current?.moved) e.preventDefault();
   }
 
+  const arrowStyle = theme
+    ? ({ "--na-dark": theme.dark.accent, "--na-light": theme.light.accent } as React.CSSProperties)
+    : undefined;
+
   return (
+    <div className="relative">
+    {arrows &&
+      ([-1, 1] as const).map((direction) => (
+        <button
+          key={direction}
+          type="button"
+          onClick={() => step(direction)}
+          aria-label={direction < 0 ? p("previous") : p("next")}
+          className={`nav-arrow home-arrow ${direction < 0 ? "home-arrow-prev" : "home-arrow-next"}`}
+          style={arrowStyle}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d={direction < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      ))}
     <div
       ref={trackRef}
       onPointerDown={handlePointerDown}
@@ -300,6 +343,7 @@ function CarouselCollection({
         </div>
       ))}
     </div>
+    </div>
   );
 }
 
@@ -312,7 +356,11 @@ export function CuratedCollection({
   hideHeading,
   layout = "grid",
   extraCards = [],
+  arrows = true,
+  arrowColor,
 }: {
+  arrows?: boolean;
+  arrowColor?: string;
   properties: Property[];
   covers?: Record<string, CardCover>;
   // Tempo de cada foto quando a capa gira (padrão em Integrações → Capas dos cards).
@@ -358,6 +406,8 @@ export function CuratedCollection({
             coverIntervalMs={coverIntervalMs}
             fromPrices={fromPrices}
             extraCards={extraCards}
+            arrows={arrows}
+            arrowColor={arrowColor}
           />
         ) : (
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3 md:gap-6">
