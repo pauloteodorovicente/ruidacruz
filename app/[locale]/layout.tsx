@@ -8,6 +8,8 @@ import { ViewTransitions } from "@/app/components/site/ViewTransitions";
 import { PageViewTracker } from "@/app/components/site/PageViewTracker";
 import { CookieNotice } from "@/app/components/site/CookieNotice";
 import { SkipLink } from "@/app/components/site/SkipLink";
+import { PageImagesProvider } from "@/lib/page-images-context";
+import { getPageImages } from "@/lib/settings";
 
 // Toda página pública passa por aqui: as institucionais (Home, /sobre,
 // /contacto, /imoveis/*...) e as landings de campanha (Leça, Verdelago, Fase 6,
@@ -28,6 +30,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
+  const pageImages = await getPageImages();
 
   return (
     <RootShell lang={locale}>
@@ -35,7 +38,9 @@ export default async function LocaleLayout({
         <SkipLink />
         <HtmlLangSync locale={locale} />
         <PageViewTracker />
-        <ViewTransitions>{children}</ViewTransitions>
+        <PageImagesProvider images={pageImages}>
+          <ViewTransitions>{children}</ViewTransitions>
+        </PageImagesProvider>
         <CookieNotice />
       </NextIntlClientProvider>
     </RootShell>
