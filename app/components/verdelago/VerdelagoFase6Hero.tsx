@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 
 // Hero da landing da Fase 6 (/verdelago6) — mesmo mecanismo de parallax do
 // VerdelagoHero, com foto própria (diferente da página geral do Verdelago, a
 // pedido do Paulo, 08/10) e o título do lançamento em vez da localização.
 export function VerdelagoFase6Hero() {
+  const heroImage = usePageImage("verdelago6.hero");
   const { t } = useVerdelagoLanguage();
   const f = t.fase6;
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -48,7 +50,7 @@ export function VerdelagoFase6Hero() {
       <section className="sticky top-0 h-[75vh] min-h-[520px] w-full overflow-hidden bg-black">
         <div className="absolute inset-0">
           <Image
-            src="/images/verdelago/04-apartamento.jpg"
+            src={heroImage}
             alt={f.title}
             fill
             priority
