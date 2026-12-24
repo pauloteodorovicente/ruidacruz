@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { LegalLinks } from "@/app/components/site/LegalLinks";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 
 // Handle igual ao usado no SiteFooter — ver app/components/site/SiteFooter.tsx
@@ -49,6 +50,7 @@ export function VerdelagoFooter({ sellerCtaEnabled = false }: { sellerCtaEnabled
       <p>{f.rights}</p>
       <p className="mt-1">{f.ami}</p>
       <p className="mt-1">{f.whatsapp}</p>
+      <LegalLinks hoverClass="hover:text-white" />
     </footer>
   );
 }
