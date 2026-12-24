@@ -31,7 +31,7 @@ export function PortimaoGallery() {
             >
               <Image
                 src={photo.src}
-                alt={photo.alt?.[locale] ?? `${t.hero.location} — foto ${i + 1}`}
+                alt={photo.alt?.[locale] ?? `${t.hero.location} — ${i + 1}`}
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -88,7 +88,7 @@ export function PortimaoGallery() {
           <div className="relative h-[80vh] w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <Image
               src={photos[openIndex].src}
-              alt={photos[openIndex].alt?.[locale] ?? `${t.hero.location} — foto ${openIndex + 1}`}
+              alt={photos[openIndex].alt?.[locale] ?? `${t.hero.location} — ${openIndex + 1}`}
               fill
               sizes="90vw"
               className="object-contain"
