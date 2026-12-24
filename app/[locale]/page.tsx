@@ -69,22 +69,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <DynamicHero hero={hero} cta={heroCta} />
         <CredibilityStrip />
         <section className="bg-background px-6 pt-12 md:px-12">
-          <div className="mx-auto flex max-w-6xl flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
+          <div className="mx-auto flex max-w-6xl flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-stretch">
             <Link
               href="/portfolio"
-              className="flex-1 border border-accent/60 px-8 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
+              className="flex flex-1 items-center justify-center border border-accent/60 px-4 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
             >
               {portugalUi(locale).properties}
             </Link>
             <Link
               href="/empreendimentos-portugal"
-              className="flex-1 border border-accent/60 px-8 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
+              className="flex flex-1 items-center justify-center border border-accent/60 px-4 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
             >
               {brasilUi.homePortugal}
             </Link>
             <Link
               href="/empreendimentos-brasil"
-              className="flex-1 border border-accent/60 px-8 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
+              className="flex flex-1 items-center justify-center border border-accent/60 px-4 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
             >
               {brasilUi.homeBrasil}
             </Link>
