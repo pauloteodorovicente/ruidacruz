@@ -1,3 +1,4 @@
+import { Select } from "@/app/components/Select";
 import { getTrafficStats, DEFAULT_CAMPAIGN, type TrafficFilter } from "@/lib/admin-analytics";
 import { InternalVisitorToggle } from "./InternalVisitorToggle";
 
@@ -86,6 +87,7 @@ function clickLabel(link: string): string {
 }
 
 const inputClass = "bg-background-raised border border-border px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none";
+const dropdownClass = `min-w-48 flex items-center justify-between gap-3 text-left normal-case tracking-normal ${inputClass}`;
 
 export async function TrafficSection({ params }: { params: TrafficSearchParams }) {
   const { filter, period } = resolveTrafficFilter(params);
@@ -105,27 +107,24 @@ export async function TrafficSection({ params }: { params: TrafficSearchParams }
       </div>
 
       <form method="get" className="flex flex-wrap items-end gap-3 border border-border p-4">
-        <label className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
+        <div className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
           Campanha
-          <select name="campanha" defaultValue={filter.campaign} className={inputClass}>
-            <option value="">Todas as origens</option>
-            {stats.campaigns.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
+          <Select
+              name="campanha"
+              defaultValue={filter.campaign}
+              className={dropdownClass}
+              options={[{ value: "", label: "Todas as origens" }, ...stats.campaigns.map((name) => ({ value: name, label: name }))]}
+            />
+        </div>
+        <div className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
           Período
-          <select name="periodo" defaultValue={period === "datas" ? "7d" : period} className={inputClass}>
-            {PERIODS.map((p) => (
-              <option key={p.value} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </label>
+          <Select
+              name="periodo"
+              defaultValue={period === "datas" ? "7d" : period}
+              className={dropdownClass}
+              options={PERIODS.map((p) => ({ value: p.value, label: p.label }))}
+            />
+        </div>
         <label className="flex flex-col gap-1 text-[11px] uppercase tracking-[0.08em] text-foreground-muted">
           Ou de
           <input type="date" name="de" defaultValue={params.de ?? ""} className={inputClass} />
