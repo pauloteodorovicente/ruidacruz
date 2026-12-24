@@ -76,6 +76,7 @@ export type Property = {
   gallery_video_in_grid: boolean;
   // Ordem das seções da ficha (ids em lib/section-order.ts). Nulo = padrão do modelo.
   section_order: string[] | null;
+  hidden_sections: string[] | null;
   created_at: string;
   updated_at: string;
 };
