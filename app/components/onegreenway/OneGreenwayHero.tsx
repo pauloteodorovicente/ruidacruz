@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { useOneGreenwayLanguage } from "@/lib/onegreenway-language-context";
 
 export function OneGreenwayHero() {
+  const heroImage = usePageImage("onegreenway.hero");
   const { t } = useOneGreenwayLanguage();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export function OneGreenwayHero() {
       <section className="sticky top-0 h-[75vh] min-h-[520px] w-full overflow-hidden bg-black">
         <div className="absolute inset-0">
           <Image
-            src="/images/onegreenway/hero-1.jpg"
+            src={heroImage}
             alt={t.hero.location}
             fill
             priority
