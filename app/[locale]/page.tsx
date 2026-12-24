@@ -97,6 +97,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           coverIntervalMs={cardCarousel.intervalSeconds * 1000}
           viewAllHref="/portfolio"
           layout={homeCollection.layout}
+          arrows={homeCollection.arrows !== false}
+          arrowColor={homeCollection.arrowColor}
           extraCards={brasilHomeCards(locale)}
         />
         <InstagramSection locale={locale} />
