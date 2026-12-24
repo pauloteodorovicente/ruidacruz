@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 
 // Mesmo mecanismo de parallax do Hero da Leça (ver app/components/Hero.tsx)
@@ -10,6 +11,7 @@ import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 // resultado ruim e pediu pra tirar por completo — não reintroduzir sem
 // pedido explícito).
 export function VerdelagoHero() {
+  const heroImage = usePageImage("verdelago.hero");
   const { t } = useVerdelagoLanguage();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -49,7 +51,7 @@ export function VerdelagoHero() {
       <section className="sticky top-0 h-[75vh] min-h-[520px] w-full overflow-hidden bg-black">
         <div className="absolute inset-0">
           <Image
-            src="/images/verdelago/01-hero-humanizada.jpg"
+            src={heroImage}
             alt={t.hero.location}
             fill
             priority
