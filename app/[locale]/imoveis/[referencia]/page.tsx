@@ -10,7 +10,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getPropertyHero } from "@/lib/property-hero";
 import { getTypeColorThemes } from "@/lib/settings";
 import { resolveColorThemeSlug } from "@/lib/property-colors";
-import { resolveSectionOrder, type SectionId } from "@/lib/section-order";
+import { resolveSectionOrder, sanitizeHiddenSections, type SectionId } from "@/lib/section-order";
 import { PagePalette } from "@/app/components/site/PagePalette";
 import { SiteHeader } from "@/app/components/site/SiteHeader";
 import { SiteFooter } from "@/app/components/site/SiteFooter";
@@ -70,7 +70,10 @@ function sectionsForMode(
     floorplan: <PropertyFloorPlan floorplans={floorplans} propertyReference={property.reference} key="floorplan" />,
     location: <PropertyLocation property={property} key="location" />,
   };
-  return resolveSectionOrder(property.layout_mode, property.section_order).map((id) => sections[id]);
+  const hidden = sanitizeHiddenSections(property.hidden_sections);
+  return resolveSectionOrder(property.layout_mode, property.section_order)
+    .filter((id) => !hidden.includes(id))
+    .map((id) => sections[id]);
 }
 
 export async function generateMetadata({
