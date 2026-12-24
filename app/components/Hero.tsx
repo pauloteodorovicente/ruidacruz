@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { useLanguage } from "@/lib/language-context";
 import { useHeroVideo } from "@/lib/use-hero-video";
 import { imageUrl } from "@/lib/image-loader";
@@ -16,6 +17,7 @@ export function Hero() {
   const [videoEnded, setVideoEnded] = useState(false);
   const [autoplayVideo, setAutoplayVideo] = useState(true);
   useHeroVideo(videoRef);
+  const heroImage = usePageImage("leca.hero");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -71,7 +73,7 @@ export function Hero() {
             ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${videoEnded ? "opacity-0" : "opacity-100"}`}
             src="/videos/hero.mp4"
-            poster={imageUrl("/images/leca-do-balio/01-hero-fachada.jpg", 1920)}
+            poster={imageUrl(heroImage, 1920)}
             muted
             playsInline
             preload="metadata"
@@ -84,7 +86,7 @@ export function Hero() {
             mesmo criando um bloco de referência válido na prática. */}
         <div className="absolute inset-0">
           <Image
-            src="/images/leca-do-balio/01-hero-fachada.jpg"
+            src={heroImage}
             alt={t.hero.location}
             fill
             priority
