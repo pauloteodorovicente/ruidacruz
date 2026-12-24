@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sanitizeSectionOrder } from "@/lib/section-order";
+import { sanitizeHiddenSections, sanitizeSectionOrder } from "@/lib/section-order";
 
 const BUCKET = "property-photos";
 
@@ -227,12 +227,18 @@ export async function setGalleryVideoInGrid(propertyId: string, propertyReferenc
 }
 
 // Ordem das seções da ficha (Layout da página). null volta à ordem padrão do modelo.
-export async function saveSectionOrder(propertyId: string, propertyReference: string, order: string[] | null) {
+export async function saveSectionOrder(
+  propertyId: string,
+  propertyReference: string,
+  order: string[] | null,
+  hidden: string[],
+) {
   if (!(await isAdminAuthenticated())) redirect("/admin/login");
 
   const clean = order === null ? null : sanitizeSectionOrder(order);
   const supabase = createAdminClient();
-  const { error } = await supabase.from("properties").update({ section_order: clean }).eq("id", propertyId);
+  const { error } = await supabase.from("properties").update({ section_order: clean, hidden_sections: sanitizeHiddenSections(hidden) })
+    .eq("id", propertyId);
   if (error) throw new Error(error.message);
 
   revalidatePath(`/admin/imoveis/${propertyReference}/editar`);
