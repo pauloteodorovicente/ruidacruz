@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contacto",
     "/portfolio",
     "/empreendimentos-brasil",
+    "/empreendimentos-portugal",
     "/guia-comprador-estrangeiro",
     "/faq",
     ...(sellerCtaEnabled ? ["/vender"] : []),

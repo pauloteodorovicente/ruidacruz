@@ -17,6 +17,7 @@ import { getTestimonials } from "@/lib/testimonials";
 import { getHomeHero, getHomeHeroCtaSettings } from "@/lib/home-hero";
 import { getHomeCollectionSettings, getCardCarouselSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
+import { portugalUi } from "@/lib/portugal-developments";
 import { BRASIL_UI, brasilHomeCards } from "@/lib/brasil-developments";
 import type { AppLocale } from "@/i18n/routing";
 
@@ -71,6 +72,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mx-auto flex max-w-6xl flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
             <Link
               href="/portfolio"
+              className="flex-1 border border-accent/60 px-8 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
+            >
+              {portugalUi(locale).properties}
+            </Link>
+            <Link
+              href="/empreendimentos-portugal"
               className="flex-1 border border-accent/60 px-8 py-4 text-center text-xs tracking-[0.2em] uppercase text-accent transition-colors hover:bg-accent hover:text-black sm:max-w-sm"
             >
               {brasilUi.homePortugal}

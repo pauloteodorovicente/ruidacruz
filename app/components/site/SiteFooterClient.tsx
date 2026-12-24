@@ -7,6 +7,7 @@ import { BUSINESS_INFO } from "@/lib/business-info";
 import { BRASIL_UI } from "@/lib/brasil-developments";
 import type { AppLocale } from "@/i18n/routing";
 import { OPEN_CONSENT } from "@/lib/consent";
+import { portugalUi } from "@/lib/portugal-developments";
 
 // Handle hardcoded aqui de propósito — lib/business-info.ts (Fase 21) ainda
 // não existe nesta branch (baseada direto na main). Quando a Fase 21 for
@@ -43,6 +44,9 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
         </Link>
         <Link href="/faq" className="py-1 hover:text-foreground/80 transition-colors">
           {nav("faq")}
+        </Link>
+        <Link href="/empreendimentos-portugal" className="py-1 hover:text-foreground/80 transition-colors">
+          {portugalUi(locale).title}
         </Link>
         <Link href="/empreendimentos-brasil" className="py-1 hover:text-foreground/80 transition-colors">
           {brasilLabel}

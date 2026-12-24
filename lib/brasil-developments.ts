@@ -77,6 +77,7 @@ const CAP: Record<string, L> = {
   laundry: cap("Lavanderia", "Laundry", "Lavandería", "Buanderie", "Lavanderia", "Waschküche"),
   wellness: cap("Wellness", "Wellness", "Wellness", "Bien-être", "Wellness", "Wellness"),
   apartment: cap("Apartamento", "Apartment", "Apartamento", "Appartement", "Appartamento", "Wohnung"),
+  market: cap("Mini market", "Mini market", "Minimercado", "Supérette", "Minimarket", "Minimarkt"),
   masterplan: cap("Masterplan", "Master plan", "Plan maestro", "Plan masse", "Masterplan", "Masterplan"),
 };
 const AMENITY_KINDS = ["pool", "deck", "gym", "party", "kids", "playground", "coworking", "rooftop", "lounge", "gourmet", "pet", "games", "wellness", "restaurant", "laundry"];
@@ -127,6 +128,57 @@ export function describeDevelopment(d: BrasilDevelopment, loc: AppLocale): strin
 const V = (pt: string, en: string): L => cap(pt, en, pt, en, en, en);
 
 const MORE_DEVELOPMENTS: BrasilDevelopment[] = [
+  // Almara: tabela de vendas de 23/12/2026 (pasta do Drive da MGA).
+  {
+    slug: "almara",
+    name: "Almara",
+    city: "João Pessoa, PB",
+    neighborhood: "Jardim Oceania",
+    address: "Av. João Maurício, 1841",
+    developer: "MGA Construções",
+    hero: "/images/brasil/almara/01-facade.jpg",
+    heroAlt: "Almara, fachada",
+    priceFrom: 1049817.56,
+    priceTo: 6321055.92,
+    delivery: cap("Dezembro de 2029", "December 2029", "Diciembre de 2029", "Décembre 2029", "Dicembre 2029", "Dezember 2029"),
+    typologies: cap(
+      "1 quarto com escritório, 2 e 3 quartos",
+      "1 bedroom with study, 2 and 3 bedrooms",
+      "1 dormitorio con despacho, 2 y 3 dormitorios",
+      "1 chambre avec bureau, 2 et 3 chambres",
+      "1 camera con studio, 2 e 3 camere",
+      "1 Zimmer mit Arbeitszimmer, 2 und 3 Zimmer",
+    ),
+    area: "52 a 248 m²",
+    parking: "1 a 2",
+    tagline: cap(
+      "O mar por fora, a calma por dentro",
+      "The sea outside, calm within",
+      "El mar fuera, la calma dentro",
+      "La mer dehors, le calme à l'intérieur",
+      "Il mare fuori, la calma dentro",
+      "Draußen das Meer, drinnen die Ruhe",
+    ),
+    description: cap(
+      "Edifício contemporâneo junto à praia, na Av. João Maurício, no Jardim Oceania, em João Pessoa. Apartamentos de 1 quarto com escritório a 3 quartos e um condomínio com piscina, wellness com sauna, academia, espaço gourmet, coworking e mini market.",
+      "A contemporary building by the beach, on Av. João Maurício in Jardim Oceania, João Pessoa. Apartments from 1 bedroom with study to 3 bedrooms, with a pool, wellness area with sauna, gym, gourmet area, coworking and mini market.",
+      "Edificio contemporáneo junto a la playa, en la Av. João Maurício, en Jardim Oceania, João Pessoa. Apartamentos desde 1 dormitorio con despacho hasta 3 dormitorios, con piscina, wellness con sauna, gimnasio, zona gourmet, coworking y minimercado.",
+      "Immeuble contemporain près de la plage, Av. João Maurício, à Jardim Oceania, João Pessoa. Appartements d'1 chambre avec bureau à 3 chambres, avec piscine, espace wellness avec sauna, salle de sport, espace gourmet, coworking et supérette.",
+      "Edificio contemporaneo vicino alla spiaggia, in Av. João Maurício, a Jardim Oceania, João Pessoa. Appartamenti da 1 camera con studio a 3 camere, con piscina, area wellness con sauna, palestra, area gourmet, coworking e minimarket.",
+      "Zeitgenössisches Gebäude in Strandnähe an der Av. João Maurício in Jardim Oceania, João Pessoa. Wohnungen von 1 Zimmer mit Arbeitszimmer bis 3 Zimmer, mit Pool, Wellnessbereich mit Sauna, Fitnessraum, Gourmetbereich, Coworking und Minimarkt.",
+    ),
+    conditions: {
+      unit: "1 quarto com escritório · 52,31 m²",
+      total: 1049817.56,
+      rows: [
+        { kind: "down", n: 1, value: 104981.76 },
+        { kind: "monthly", n: 36, value: 5832.32 },
+        { kind: "inter", n: 5, value: 41992.7 },
+        { kind: "final", n: 1, value: 524908.78 },
+      ],
+    },
+    photos: photosFor("almara"),
+  },
   {
     slug: "sens",
     name: "Sens",

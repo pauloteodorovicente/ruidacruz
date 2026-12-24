@@ -13,6 +13,7 @@ import { getCardCarouselSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
 import { BRASIL_UI } from "@/lib/brasil-developments";
 import type { AppLocale } from "@/i18n/routing";
+import { isPortugalDevelopment, portugalUi } from "@/lib/portugal-developments";
 
 export async function generateMetadata({
   params,
@@ -42,7 +43,8 @@ export default async function PortfolioPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const properties = await getProperties();
+  // Empreendimentos têm página própria; aqui ficam só os imóveis.
+  const properties = (await getProperties()).filter((property) => !isPortugalDevelopment(property));
   const cardCarousel = await getCardCarouselSettings();
   const covers = await getCardCovers(properties, cardCarousel);
   const fromPrices = await getCardFromPrices(properties);
@@ -70,7 +72,13 @@ export default async function PortfolioPage({
           coverIntervalMs={cardCarousel.intervalSeconds * 1000}
           hideHeading
         />
-        <div className="bg-background px-6 pb-16 text-center md:px-12">
+        <div className="bg-background flex flex-wrap justify-center gap-x-10 gap-y-4 px-6 pb-16 text-center md:px-12">
+          <Link
+            href="/empreendimentos-portugal"
+            className="inline-block text-xs tracking-[0.15em] uppercase text-accent border-b border-accent/40 pb-1 transition-colors hover:text-accent-strong hover:border-accent-strong"
+          >
+            {portugalUi(locale).title} →
+          </Link>
           <Link
             href="/empreendimentos-brasil"
             className="inline-block text-xs tracking-[0.15em] uppercase text-accent border-b border-accent/40 pb-1 transition-colors hover:text-accent-strong hover:border-accent-strong"

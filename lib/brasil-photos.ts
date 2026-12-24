@@ -3,6 +3,30 @@
 export type BrasilPhotoFile = { file: string; kind: string; w: number; h: number };
 
 export const BRASIL_PHOTO_FILES: Record<string, BrasilPhotoFile[]> = {
+  "almara": [
+    { file: "01-facade.jpg", kind: "facade", w: 1700, h: 1133 },
+    { file: "02-facade.jpg", kind: "facade", w: 1700, h: 891 },
+    { file: "03-facade.jpg", kind: "facade", w: 1700, h: 891 },
+    { file: "04-facade.jpg", kind: "facade", w: 1700, h: 956 },
+    { file: "05-facade.jpg", kind: "facade", w: 1700, h: 1133 },
+    { file: "06-facade.jpg", kind: "facade", w: 1700, h: 1417 },
+    { file: "07-facade.jpg", kind: "facade", w: 1700, h: 1417 },
+    { file: "08-setting.jpg", kind: "setting", w: 1700, h: 716 },
+    { file: "09-lobby.jpg", kind: "lobby", w: 1700, h: 956 },
+    { file: "10-coworking.jpg", kind: "coworking", w: 1700, h: 1133 },
+    { file: "11-market.jpg", kind: "market", w: 1700, h: 956 },
+    { file: "12-party.jpg", kind: "party", w: 1700, h: 850 },
+    { file: "13-lobby.jpg", kind: "lobby", w: 1700, h: 956 },
+    { file: "14-playground.jpg", kind: "playground", w: 1700, h: 956 },
+    { file: "15-pool.jpg", kind: "pool", w: 1700, h: 1000 },
+    { file: "16-pool.jpg", kind: "pool", w: 1700, h: 1000 },
+    { file: "17-gourmet.jpg", kind: "gourmet", w: 1700, h: 956 },
+    { file: "18-lounge.jpg", kind: "lounge", w: 1700, h: 1133 },
+    { file: "19-wellness.jpg", kind: "wellness", w: 1700, h: 956 },
+    { file: "20-wellness.jpg", kind: "wellness", w: 1700, h: 1134 },
+    { file: "21-terrace.jpg", kind: "terrace", w: 1700, h: 1000 },
+    { file: "22-gym.jpg", kind: "gym", w: 1700, h: 680 },
+  ],
   "sens": [
     { file: "03-facade.jpg", kind: "facade", w: 1700, h: 1020 },
     { file: "01-facade.jpg", kind: "facade", w: 1105, h: 1700 },
