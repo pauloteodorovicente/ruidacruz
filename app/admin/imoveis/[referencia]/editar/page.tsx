@@ -12,6 +12,8 @@ import { SectionOrderEditor } from "../../../SectionOrderEditor";
 import { FloorplanManager } from "../../../FloorplanManager";
 import { TypologyManager } from "../../../TypologyManager";
 import { UnitsManager } from "../../../UnitsManager";
+import { TranslationEditor } from "../../../TranslationEditor";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export default async function EditPropertyPage({
   params,
@@ -47,6 +49,12 @@ export default async function EditPropertyPage({
     getPropertyHero(property.id),
   ]);
   const typologyFloorplans = await getTypologyFloorplans(typologies.map((t) => t.id));
+  // Pelo admin: a leitura pública não vê traduções de rascunhos.
+  const { data: translations, error: translationsError } = await createAdminClient()
+    .from("property_translations")
+    .select("locale, title, description, highlights, translation_source")
+    .eq("property_id", property.id);
+  if (translationsError) throw translationsError;
 
   return (
     <main className="min-h-screen bg-background px-6 py-10 md:px-12">
@@ -89,6 +97,11 @@ export default async function EditPropertyPage({
             />
           </>
         )}
+        <TranslationEditor
+          propertyId={property.id}
+          original={{ title: property.title, description: property.description, highlights: property.highlights ?? [] }}
+          translations={translations ?? []}
+        />
         <PropertyForm property={property} />
       </div>
     </main>
