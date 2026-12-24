@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { usePortimaoLanguage } from "@/lib/portimao-language-context";
 
 export function PortimaoHero() {
+  const heroImage = usePageImage("portimao.hero");
   const { t } = usePortimaoLanguage();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export function PortimaoHero() {
       <section className="sticky top-0 h-[75vh] min-h-[520px] w-full overflow-hidden bg-black">
         <div className="absolute inset-0">
           <Image
-            src="/images/portimao-praia-rocha/Apart T1 Praia_Rocha_10.jpeg"
+            src={heroImage}
             alt={t.hero.location}
             fill
             priority
