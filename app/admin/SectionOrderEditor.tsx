@@ -3,7 +3,9 @@
 import { useState, useTransition } from "react";
 import { saveSectionOrder } from "./photo-actions";
 import {
+  HIDEABLE_SECTIONS,
   SECTION_LABELS,
+  sanitizeHiddenSections,
   resolveSectionOrder,
   defaultSectionOrder,
   type SectionId,
@@ -19,11 +21,13 @@ export function SectionOrderEditor({
   propertyReference,
   layoutMode,
   savedOrder,
+  savedHidden,
 }: {
   propertyId: string;
   propertyReference: string;
   layoutMode: LayoutMode;
   savedOrder: string[] | null;
+  savedHidden: string[] | null;
 }) {
   const visibleIds = (order: SectionId[]) => order.filter((id) => id !== "architect" || layoutMode === "arquitetura");
   const [order, setOrder] = useState<SectionId[]>(() => visibleIds(resolveSectionOrder(layoutMode, savedOrder)));
@@ -34,7 +38,17 @@ export function SectionOrderEditor({
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const unchanged = JSON.stringify(order) === baseline;
+  const [hidden, setHidden] = useState<SectionId[]>(() => sanitizeHiddenSections(savedHidden));
+  const [hiddenBaseline, setHiddenBaseline] = useState(() => JSON.stringify(sanitizeHiddenSections(savedHidden)));
+
+  const unchanged = JSON.stringify(order) === baseline && JSON.stringify(hidden) === hiddenBaseline;
+
+  function toggle(id: SectionId) {
+    setHidden((current) =>
+      sanitizeHiddenSections(current.includes(id) ? current.filter((x) => x !== id) : [...current, id]),
+    );
+    setSaved(false);
+  }
 
   function move(from: number, to: number) {
     if (to < 0 || to >= order.length || from === to) return;
@@ -69,8 +83,9 @@ export function SectionOrderEditor({
 
   function handleSave() {
     run(
-      () => saveSectionOrder(propertyId, propertyReference, order),
+      () => saveSectionOrder(propertyId, propertyReference, order, hidden),
       () => {
+        setHiddenBaseline(JSON.stringify(hidden));
         setBaseline(JSON.stringify(order));
         setCustomized(true);
       },
@@ -80,8 +95,10 @@ export function SectionOrderEditor({
   function handleReset() {
     const fallback = visibleIds(defaultSectionOrder(layoutMode));
     run(
-      () => saveSectionOrder(propertyId, propertyReference, null),
+      () => saveSectionOrder(propertyId, propertyReference, null, []),
       () => {
+        setHidden([]);
+        setHiddenBaseline("[]");
         setOrder(fallback);
         setBaseline(JSON.stringify(fallback));
         setCustomized(false);
@@ -94,7 +111,7 @@ export function SectionOrderEditor({
       <h2 className="font-display text-lg text-accent">Layout da página</h2>
       <p className="text-xs text-foreground-muted -mt-2">
         Arraste as seções (ou use as setas) para a ordem em que aparecem na ficha, abaixo do topo. Seções sem conteúdo
-        neste imóvel não aparecem.
+        neste imóvel não aparecem. "Esconder" tira a seção da página sem apagar nada.
       </p>
       <ol className="flex flex-col gap-2">
         {order.map((id, index) => (
@@ -112,7 +129,18 @@ export function SectionOrderEditor({
             <span aria-hidden="true" className="text-foreground-muted">
               ⠿
             </span>
-            <span className="flex-1">{SECTION_LABELS[id]}</span>
+            <span className={`flex-1 ${hidden.includes(id) ? "line-through opacity-50" : ""}`}>{SECTION_LABELS[id]}</span>
+            {HIDEABLE_SECTIONS.includes(id) && (
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => toggle(id)}
+                aria-pressed={hidden.includes(id)}
+                className="h-7 border border-border px-2 text-[11px] uppercase tracking-[0.08em] text-foreground-muted hover:text-accent"
+              >
+                {hidden.includes(id) ? "Mostrar" : "Esconder"}
+              </button>
+            )}
             <button
               type="button"
               disabled={index === 0 || isPending}
@@ -145,7 +173,7 @@ export function SectionOrderEditor({
         >
           {isPending ? "A guardar..." : "Guardar layout"}
         </button>
-        {customized && (
+        {(customized || hidden.length > 0) && (
           <button
             type="button"
             onClick={handleReset}
