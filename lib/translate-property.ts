@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { translateBatch } from "@/lib/deepl";
 import type { Locale } from "@/lib/property-types";
 
-const TARGET_LOCALES: Locale[] = ["pt-BR", "en", "es", "fr", "it", "de"];
+export const TARGET_LOCALES: Locale[] = ["pt-BR", "en", "es", "fr", "it", "de"];
 
 // Roda em background via after() no Server Action de publicar (nunca antes
 // do redirect — traduzir não pode travar o fluxo de publicar, ver memória
@@ -52,4 +52,30 @@ export async function translatePropertyToAllLocales(
       }
     }),
   );
+}
+
+// Um idioma só, a pedido (botão "Voltar à tradução automática" do admin): grava por
+// cima do que lá estiver, inclusive de uma correção feita à mão, e devolve o texto.
+export async function retranslatePropertyLocale(
+  propertyId: string,
+  locale: Locale,
+  content: { title: string; description: string | null; highlights: string[] },
+) {
+  const [title, description, ...highlights] = await translateBatch(
+    [content.title, content.description ?? "", ...content.highlights],
+    locale,
+  );
+  const translated = {
+    title,
+    description: content.description ? description : null,
+    highlights: content.highlights.length > 0 ? highlights : [],
+  };
+  const { error } = await createAdminClient()
+    .from("property_translations")
+    .upsert(
+      { property_id: propertyId, locale, ...translated, translation_source: "ai", updated_at: new Date().toISOString() },
+      { onConflict: "property_id,locale" },
+    );
+  if (error) throw new Error(error.message);
+  return translated;
 }
