@@ -40,6 +40,14 @@ export function sanitizeSectionOrder(raw: unknown): SectionId[] | null {
   return out.length > 0 ? out : null;
 }
 
+// Secções que o admin pode esconder: todas menos os dados do imóvel (preço, área, referência).
+export const HIDEABLE_SECTIONS: SectionId[] = ["tour", "architect", "highlights", "location", "gallery", "floorplan"];
+
+export function sanitizeHiddenSections(raw: unknown): SectionId[] {
+  if (!Array.isArray(raw)) return [];
+  return HIDEABLE_SECTIONS.filter((id) => raw.includes(id));
+}
+
 // Ordem final: a guardada (se houver) e, no fim, o que o modelo padrão tem e ela não.
 export function resolveSectionOrder(mode: LayoutMode | null | undefined, saved: unknown): SectionId[] {
   const base = defaultSectionOrder(mode);
