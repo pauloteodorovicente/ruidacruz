@@ -305,7 +305,7 @@ function CarouselCollection({
           key={direction}
           type="button"
           onClick={() => step(direction)}
-          aria-label={direction < 0 ? p("previous") : p("next")}
+          aria-label={direction < 0 ? p("lightbox.previous") : p("lightbox.next")}
           className={`nav-arrow home-arrow ${direction < 0 ? "home-arrow-prev" : "home-arrow-next"}`}
           style={arrowStyle}
         >
