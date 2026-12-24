@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { Link } from "@/i18n/navigation";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 import { Reveal } from "../Reveal";
@@ -10,6 +11,7 @@ import { Reveal } from "../Reveal";
 // excluindo o atual. Zona/título do imóvel ficam em PT de propósito — nome
 // próprio do imóvel, não texto de interface (mesmo padrão do resto do site).
 export function VerdelagoRelated() {
+  const relatedImage = usePageImage("verdelago.relacionado");
   const { t } = useVerdelagoLanguage();
   const r = t.related;
 
@@ -25,7 +27,7 @@ export function VerdelagoRelated() {
         >
           <div className="relative aspect-[4/3] sm:w-64 shrink-0 overflow-hidden">
             <Image
-              src="/images/leca-do-balio/01-hero-fachada.jpg"
+              src={relatedImage}
               alt="Moradia T5 Leça do Balio"
               fill
               sizes="256px"
