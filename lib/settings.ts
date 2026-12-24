@@ -33,6 +33,10 @@ export type SchedulingSettings = {
 
 export type HomeCollectionSettings = {
   layout: "grid" | "carousel";
+  // Setas laterais no carrossel (ligadas quando o campo não existe).
+  arrows?: boolean;
+  // Cor do brilho das setas: uma das paletas; sem valor, a cor padrão do site.
+  arrowColor?: string;
 };
 
 export type SellerCtaSettings = {
