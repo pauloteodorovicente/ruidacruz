@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/admin/hero", label: "Hero da Home" },
   { href: "/admin/instagram", label: "Instagram" },
   { href: "/admin/conteudo", label: "Textos das páginas" },
+  { href: "/admin/imagens", label: "Imagens das páginas" },
   { href: "/admin/depoimentos", label: "Depoimentos" },
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/integracoes", label: "Integrações" },
