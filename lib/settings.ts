@@ -31,6 +31,8 @@ export type SchedulingSettings = {
   link: string;
 };
 
+import type { PageImages } from "./page-images";
+
 export type HomeCollectionSettings = {
   layout: "grid" | "carousel";
   // Setas laterais no carrossel (ligadas quando o campo não existe).
@@ -100,6 +102,11 @@ export async function getSchedulingSettings(): Promise<SchedulingSettings> {
 
 export async function getHomeCollectionSettings(): Promise<HomeCollectionSettings> {
   return getPublicSetting("home_collection", DEFAULT_HOME_COLLECTION);
+}
+
+// Fotos de secção trocadas no admin (Imagens das páginas).
+export async function getPageImages(): Promise<PageImages> {
+  return getPublicSetting<PageImages>("page_images", {});
 }
 
 export async function getEyebrowSettings(): Promise<EyebrowSettings> {
