@@ -40,7 +40,7 @@ export function DynamicHero({
   const textRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
-  const { playing, togglePlay } = useHeroVideo(videoRef);
+  useHeroVideo(videoRef);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -142,7 +142,7 @@ export function DynamicHero({
         <div className="absolute bottom-0 left-0 right-0 h-24 md:h-32 bg-gradient-to-t from-background to-transparent" />
 
         {isVideo && (
-          <HeroVideoControls playing={playing} muted={muted} onTogglePlay={togglePlay} onToggleSound={toggleSound} />
+          <HeroVideoControls muted={muted} onToggleSound={toggleSound} />
         )}
 
         <div ref={textRef} className="absolute bottom-8 left-6 md:bottom-12 md:left-12 text-white z-10 will-change-transform max-w-[calc(100%-6.5rem)] md:max-w-xl">

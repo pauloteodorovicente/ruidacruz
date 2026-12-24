@@ -45,7 +45,7 @@ export function PropertyDynamicHero({
   const textRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
-  const { playing, togglePlay } = useHeroVideo(videoRef);
+  useHeroVideo(videoRef);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -147,7 +147,7 @@ export function PropertyDynamicHero({
         <FavoriteButton propertyId={propertyId} className="absolute top-24 right-6 z-10 md:top-28 md:right-8" />
 
         {isVideo && (
-          <HeroVideoControls playing={playing} muted={muted} onTogglePlay={togglePlay} onToggleSound={toggleSound} />
+          <HeroVideoControls muted={muted} onToggleSound={toggleSound} />
         )}
 
         <div ref={textRef} className="absolute bottom-8 left-6 md:bottom-12 md:left-12 text-white z-10 will-change-transform max-w-[calc(100%-6.5rem)] md:max-w-xl">
