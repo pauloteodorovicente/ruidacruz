@@ -7,6 +7,7 @@ import { Reveal } from "./Reveal";
 import { ZoomableImage } from "./ZoomableImage";
 import { trackEvent } from "@/lib/track-event";
 import { useDialog } from "@/lib/use-dialog";
+import { usePageImage } from "@/lib/page-images-context";
 
 const floors = [
   {
@@ -32,6 +33,7 @@ const COPY = {
 } as const;
 
 export function FloorPlan() {
+  const plantas = { rc: usePageImage("leca.planta-rc"), piso1: usePageImage("leca.planta-piso1") };
   const { locale } = useLanguage();
   const tFloorPlan = useTranslations("property.floorPlan");
   const [active, setActive] = useState<(typeof floors)[number]["id"]>("rc");
@@ -95,7 +97,7 @@ export function FloorPlan() {
             className="relative w-full flex-1 bg-[#f4f2ee] min-h-0"
             onClick={(e) => e.stopPropagation()}
           >
-            <ZoomableImage key={current.id} src={current.src} alt={`${copy.title} — ${current.label[locale]}`} />
+            <ZoomableImage key={current.id} src={plantas[current.id]} alt={`${copy.title} — ${current.label[locale]}`} />
           </div>
           <p className="mt-3 text-[11px] text-white/65 z-10">{copy.credit}</p>
         </div>
