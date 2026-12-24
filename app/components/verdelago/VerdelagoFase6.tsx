@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePageImage } from "@/lib/page-images-context";
 import { useVerdelagoLanguage } from "@/lib/verdelago-language-context";
 import { Reveal } from "../Reveal";
 import { RevealText } from "../RevealText";
@@ -12,6 +13,7 @@ import { trackLinkClick } from "@/lib/track-event";
 // disponíveis e quantas já foram vendidas), então acompanham o que o admin marcar como
 // vendido/oculto — e a página não renderiza esta faixa quando a fase esgota.
 export function VerdelagoFase6({ available, sold }: { available: number; sold: number }) {
+  const sideImage = usePageImage("verdelago6.lancamento");
   const { t } = useVerdelagoLanguage();
   const f = t.fase6;
 
@@ -68,7 +70,7 @@ export function VerdelagoFase6({ available, sold }: { available: number; sold: n
           <div className="md:sticky md:top-8">
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src="/images/verdelago/05-spa.jpg"
+                src={sideImage}
                 alt={f.imageAlt}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
