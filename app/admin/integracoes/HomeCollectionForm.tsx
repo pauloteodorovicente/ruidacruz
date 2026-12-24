@@ -3,17 +3,20 @@
 import { useState, useTransition } from "react";
 import { saveHomeCollectionSettings } from "../integrations-actions";
 import type { HomeCollectionSettings } from "@/lib/settings";
+import { COLOR_THEMES } from "@/lib/property-colors";
 
 const labelClass = "block text-[11px] tracking-[0.1em] uppercase text-foreground-muted mb-1.5";
 
 export function HomeCollectionForm({ initial }: { initial: HomeCollectionSettings }) {
   const [layout, setLayout] = useState<HomeCollectionSettings["layout"]>(initial.layout);
+  const [arrows, setArrows] = useState(initial.arrows !== false);
+  const [arrowColor, setArrowColor] = useState(initial.arrowColor ?? "terracota");
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     startTransition(() => {
-      saveHomeCollectionSettings({ layout });
+      saveHomeCollectionSettings({ layout, arrows, arrowColor });
     });
   }
 
@@ -48,6 +51,36 @@ export function HomeCollectionForm({ initial }: { initial: HomeCollectionSetting
           </button>
         </div>
       </label>
+
+      {layout === "carousel" && (
+        <div className="flex flex-col gap-3">
+          <label className="flex items-center gap-3 text-sm">
+            <input type="checkbox" checked={arrows} onChange={(e) => setArrows(e.target.checked)} className="h-4 w-4 accent-[var(--c-accent)]" />
+            Setas laterais com brilho
+          </label>
+          {arrows && (
+            <div>
+              <span className={labelClass}>Cor das setas</span>
+              <div className="flex flex-wrap gap-2">
+                {COLOR_THEMES.map((theme) => (
+                  <button
+                    key={theme.slug}
+                    type="button"
+                    onClick={() => setArrowColor(theme.slug)}
+                    aria-pressed={arrowColor === theme.slug}
+                    className={`flex items-center gap-2 border px-3 py-2 text-xs ${
+                      arrowColor === theme.slug ? "border-accent text-accent" : "border-border text-foreground-muted"
+                    }`}
+                  >
+                    <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: theme.dark.accent }} />
+                    {theme.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       <button
         type="submit"
