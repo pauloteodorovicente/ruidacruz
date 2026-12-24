@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { BRASIL_UI } from "@/lib/brasil-developments";
 import type { AppLocale } from "@/i18n/routing";
-import { OPEN_CONSENT } from "@/lib/consent";
+import { LegalLinks } from "./LegalLinks";
 import { portugalUi } from "@/lib/portugal-developments";
 
 // Handle hardcoded aqui de propósito — lib/business-info.ts (Fase 21) ainda
@@ -20,7 +20,6 @@ const INSTAGRAM_URL = "https://www.instagram.com/_ruidacruz_yourbestchoice/";
 export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boolean }) {
   const nav = useTranslations("siteNav");
   const f = useTranslations("siteFooter");
-  const legal = useTranslations("legal.footer");
   const locale = useLocale();
   const brasilLabel = (BRASIL_UI[locale as AppLocale] ?? BRASIL_UI["pt-PT"]).navLabel;
 
@@ -71,19 +70,7 @@ export function SiteFooterClient({ sellerCtaEnabled }: { sellerCtaEnabled: boole
       <p className="mt-1">
         {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.addressLocality}
       </p>
-      <p className="mt-3 text-[11px] tracking-wide text-foreground/65">
-        <Link href="/termos-e-condicoes" className="inline-block py-1.5 hover:text-foreground transition-colors">
-          {legal("terms")}
-        </Link>
-        {" · "}
-        <Link href="/politica-de-privacidade" className="inline-block py-1.5 hover:text-foreground transition-colors">
-          {legal("privacy")}
-        </Link>
-        {" · "}
-        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT))} className="inline-block py-1.5 hover:text-foreground transition-colors">
-          {legal("cookies")}
-        </button>
-      </p>
+      <LegalLinks />
     </footer>
   );
 }
