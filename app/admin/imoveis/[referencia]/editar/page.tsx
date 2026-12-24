@@ -76,6 +76,7 @@ export default async function EditPropertyPage({
             propertyReference={property.reference}
             layoutMode={property.layout_mode}
             savedOrder={property.section_order}
+            savedHidden={property.hidden_sections}
           />
         )}
         <FloorplanManager propertyId={property.id} propertyReference={property.reference} floorplans={floorplans} />
