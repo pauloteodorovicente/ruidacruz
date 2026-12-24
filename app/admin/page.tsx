@@ -20,7 +20,7 @@ export default async function AdminPage() {
 
   const [properties, leadStats] = await Promise.all([getAllPropertiesForAdmin(), getLeadStats()]);
   const missingCertificate = properties
-    .filter((property) => !property.is_campaign_page && property.published && !property.energy_certificate)
+    .filter((property) => !property.is_campaign_page && property.published && property.property_type !== "terreno" && !property.energy_certificate)
     .map((property) => ({ reference: property.reference, title: property.title }));
 
   return (
