@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { GalleryPhoto } from "@/lib/admin-gallery";
 import { uploadHeroMedia } from "../hero-actions";
 import { shrinkPhoto } from "@/lib/shrink-image";
@@ -84,8 +85,8 @@ export function MediaPickerModal({
                 className="group relative aspect-square overflow-hidden border border-border hover:border-accent transition-colors"
                 title={`${photo.property_title} — ${photo.property_reference}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo.storage_path} alt="" className="h-full w-full object-cover" />
+                {/* next/image: miniatura pela /api/img (cópia do site), sem baixar o original do Supabase. */}
+                <Image src={photo.storage_path} alt="" fill sizes="(min-width: 640px) 150px, 33vw" className="object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-black/70 px-1.5 py-1 text-[10px] text-white truncate opacity-0 group-hover:opacity-100 transition-opacity">
                   {photo.property_title}
                 </span>
