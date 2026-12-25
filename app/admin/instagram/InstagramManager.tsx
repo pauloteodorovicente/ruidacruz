@@ -128,7 +128,7 @@ export function InstagramManager({
       const { path, token } = await createInstagramUpload();
       const { error: uploadError } = await createClient()
         .storage.from("property-photos")
-        .uploadToSignedUrl(path, token, small, { contentType: "image/jpeg" });
+        .uploadToSignedUrl(path, token, small, { contentType: "image/jpeg", cacheControl: "31536000" });
       if (uploadError) throw new Error(uploadError.message);
       const created = await addInstagramPost({ path, postUrl, caption });
       setPosts((prev) => [...prev, created]);

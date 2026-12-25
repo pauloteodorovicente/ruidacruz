@@ -71,6 +71,7 @@ export async function uploadHeroMedia(formData: FormData): Promise<string> {
   const path = `uploads/${Date.now()}-${file.name}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     contentType: file.type,
+    cacheControl: "31536000",
     upsert: false,
   });
   if (error) throw new Error(error.message);

@@ -27,6 +27,7 @@ export async function uploadFloorplan(propertyId: string, propertyReference: str
   const path = `property-floorplans/${propertyId}/${Date.now()}-${file.name}`;
   const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, {
     contentType: file.type,
+    cacheControl: "31536000",
     upsert: false,
   });
   if (uploadError) throw new Error(uploadError.message);

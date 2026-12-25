@@ -152,7 +152,7 @@ export function PhotoManager({
         setVideoStatus("A enviar o vídeo… (pode demorar alguns minutos)");
         const { error: uploadError } = await createClient()
           .storage.from("property-photos")
-          .uploadToSignedUrl(path, token, file, { contentType: file.type || "video/mp4" });
+          .uploadToSignedUrl(path, token, file, { contentType: file.type || "video/mp4", cacheControl: "31536000" });
         if (uploadError) throw new Error(uploadError.message);
         await addGalleryVideo(propertyId, propertyReference, path);
         setVideoStatus("");

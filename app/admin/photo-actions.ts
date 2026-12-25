@@ -28,6 +28,7 @@ export async function uploadPhotos(propertyId: string, propertyReference: string
     const path = `${propertyId}/${Date.now()}-${file.name}`;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, {
       contentType: file.type,
+      cacheControl: "31536000",
       upsert: false,
     });
     if (uploadError) throw new Error(uploadError.message);
@@ -167,6 +168,7 @@ export async function uploadCoverPhoto(propertyId: string, propertyReference: st
   const path = `${propertyId}/${Date.now()}-${file.name}`;
   const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, {
     contentType: file.type,
+    cacheControl: "31536000",
     upsert: false,
   });
   if (uploadError) throw new Error(uploadError.message);

@@ -103,6 +103,7 @@ export async function uploadTypologyFloorplan(
   const path = `typologias/${typologyId}/${Date.now()}-${file.name}`;
   const { error: uploadError } = await supabase.storage.from(FLOORPLAN_BUCKET).upload(path, file, {
     contentType: file.type,
+    cacheControl: "31536000",
     upsert: false,
   });
   if (uploadError) throw new Error(uploadError.message);
