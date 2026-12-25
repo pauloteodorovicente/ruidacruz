@@ -3,6 +3,7 @@ import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import sharp from "sharp";
 import { IMAGE_QUALITIES, IMAGE_WIDTHS, isOptimizableImage } from "@/lib/image-loader";
+import { mirroredPath } from "@/lib/storage-mirror";
 
 // Nada de "subir pastas" (../), nem disfarçado com %2e: senão dava para sair de public/images ou do
 // armazenamento público.
@@ -13,6 +14,19 @@ function isInside(src: string): boolean {
   } catch {
     return false;
   }
+}
+
+async function readPublicImage(relative: string): Promise<Buffer> {
+  const base = path.join(process.cwd(), "public", "images");
+  const file = path.join(base, relative);
+  if (!file.startsWith(base + path.sep)) throw new Error("fora de public/images");
+  return readFile(file);
+}
+
+async function fetchOriginal(src: string): Promise<Buffer> {
+  const res = await fetch(src, { cache: "no-store" });
+  if (!res.ok) throw new Error(`origem respondeu ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
 }
 
 // Só aceita fotos do próprio site (public/images) e do armazenamento público do Supabase, em larguras
@@ -32,14 +46,13 @@ export async function GET(request: NextRequest) {
     let input: Buffer;
     if (local) {
       // Nomes com espaço podem vir do banco já codificados (%20).
-      const base = path.join(process.cwd(), "public", "images");
-      const file = path.join(base, decodeURIComponent(src.slice("/images/".length)));
-      if (!file.startsWith(base + path.sep)) throw new Error("fora de public/images");
-      input = await readFile(file);
+      input = await readPublicImage(decodeURIComponent(src.slice("/images/".length)));
     } else {
-      const res = await fetch(src, { cache: "no-store" });
-      if (!res.ok) throw new Error(`origem respondeu ${res.status}`);
-      input = Buffer.from(await res.arrayBuffer());
+      // Se o site já tem uma cópia desta foto (public/images/espelho), usa-a e não pede nada ao Supabase.
+      const copy = mirroredPath(src);
+      input = copy
+        ? await readPublicImage(copy.slice("/images/".length)).catch(() => fetchOriginal(src))
+        : await fetchOriginal(src);
     }
     const output = await sharp(input).rotate().resize({ width, withoutEnlargement: true }).webp({ quality }).toBuffer();
 
