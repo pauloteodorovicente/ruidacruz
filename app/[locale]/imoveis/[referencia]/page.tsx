@@ -8,6 +8,7 @@ import { resolveCover } from "@/lib/cover";
 import { getPropertyByReferenceForAdmin, getPropertyByReferenceWithPreviewToken, getOffMarketTeaser } from "@/lib/admin-properties";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { getPropertyHero } from "@/lib/property-hero";
+import { preferMirror } from "@/lib/storage-mirror";
 import { getTypeColorThemes } from "@/lib/settings";
 import { resolveColorThemeSlug } from "@/lib/property-colors";
 import { resolveSectionOrder, type SectionId } from "@/lib/section-order";
@@ -99,9 +100,11 @@ export async function generateMetadata({
     locale === rawProperty.source_locale ? null : await getPropertyTranslation(rawProperty.id, locale as Locale);
   const property = localizeProperty(rawProperty, translation);
   // Capa definida no admin > primeira foto visível (regra única, lib/cover.ts).
-  const coverImage =
+  // A cópia do site (lib/storage-mirror) evita que cada pré-visualização de link puxe a foto do Supabase.
+  const coverImage = preferMirror(
     resolveCover(await getPropertyPhotos(property.id), property.cover_photo_id).photo?.storage_path ??
-    "/images/rui/hero-portrait.jpg";
+      "/images/rui/hero-portrait.jpg",
+  );
 
   const title = `${property.title} | Rui Da Cruz`;
   const description = property.description ?? undefined;
@@ -220,11 +223,16 @@ export default async function ImovelPage({
   // null = imóvel sem foto visível: o Hero mostra a assinatura do Rui; prévia de
   // link e JSON-LD (que não podem usar a assinatura) caem na foto neutra do site.
   const coverPhotoPath = resolveCover(allPhotos, property.cover_photo_id).photo?.storage_path ?? null;
-  const coverImage = coverPhotoPath ?? "/images/rui/hero-portrait.jpg";
+  const coverImage = preferMirror(coverPhotoPath ?? "/images/rui/hero-portrait.jpg");
+  // A imagem de espera dos vídeos é pedida diretamente pelo navegador: usa a cópia do site.
+  const hero = propertyHero && {
+    ...propertyHero,
+    items: propertyHero.items.map((item) => ({ ...item, poster: preferMirror(item.poster) })),
+  };
   // O mesmo vídeo do Hero (quando existir) também aparece na galeria, como
   // card próprio antes das fotos (pedido do Paulo, 02/09) — mesma fonte de
   // dado, sem duplicar upload nem campo novo pra isso.
-  const heroVideoItem = propertyHero?.media_type === "video" ? propertyHero.items[0] : undefined;
+  const heroVideoItem = hero?.media_type === "video" ? hero.items[0] : undefined;
   const galleryVideo = heroVideoItem ? { src: heroVideoItem.src, poster: heroVideoItem.poster } : undefined;
   const p = await getTranslations({ locale, namespace: "property" });
 
@@ -261,8 +269,8 @@ export default async function ImovelPage({
       <SiteHeader />
       <main className="flex-1">
         {neighbors && <PropertyNavArrows prev={neighbors.prev} next={neighbors.next} />}
-        {propertyHero && propertyHero.items.length > 0 ? (
-          <PropertyDynamicHero hero={propertyHero} eyebrow={heroEyebrow} title={property.title} propertyId={property.id} />
+        {hero && hero.items.length > 0 ? (
+          <PropertyDynamicHero hero={hero} eyebrow={heroEyebrow} title={property.title} propertyId={property.id} />
         ) : (
           <PropertyHero property={property} coverImage={coverPhotoPath} />
         )}
